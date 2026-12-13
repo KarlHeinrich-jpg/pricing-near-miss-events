@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering
+\caption{Frequency model comparison on the test sample.}
+\label{tab:freq_metrics}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & Features & Deviance & RMSE & MAE & Gini & Lift10 & AIC & Params \\
+\midrule
+Poisson & Traditional & 0.268 & 0.216 & 0.085 & 0.346 & 2.460 & 24950.400 & 65 \\
+Poisson & Traditional + telematics context & 0.241 & 0.212 & 0.081 & 0.537 & 3.380 & 22929.000 & 70 \\
+Poisson & Traditional + context + NMI & 0.234 & 0.210 & 0.080 & 0.565 & 4.010 & 22492.500 & 71 \\
+Poisson & Traditional + context + NMI components & 0.234 & 0.210 & 0.080 & 0.566 & 3.930 & 22477.200 & 73 \\
+ZIP & Traditional + context + NMI & 0.234 & 0.210 & 0.080 & 0.566 & 3.990 & 22494.600 & 72 \\
+\bottomrule
+\multicolumn{9}{l}{\footnotesize Poisson models use a log-exposure offset. NMI is standardised on the training sample.} \\
+\end{tabular}
+\end{table}

@@ -1,0 +1,12 @@
+{
+  "lgbm_best_score": 0.15043167791028897,
+  "lgbm_best_iter": 1123,
+  "xgb_best_score": 0.14872563609098544,
+  "xgb_best_iter": 2499,
+  "cann_best_dev": null,
+  "calibration_lgbm": 1.4604623046907772,
+  "calibration_xgb": 1.3482128639659945,
+  "calibration_cat": 1.2862311671359385,
+  "calibration_tweedie": 1.6552465366641878,
+  "n_train": 70000
+}

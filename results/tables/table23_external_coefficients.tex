@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\caption{Real-data external validation: logistic claim model (France, n = 1,177).}
+\label{tab:external_coef}
+\begin{tabular}{lrrrrr}
+\toprule
+Term & OR & CI_low & CI_high & p & Signif \\
+\midrule
+Intercept & 0.003 & 0.000 & 0.071 & 0.000 & *** \\
+C(insured_gender)[T.M] & 1.011 & 0.706 & 1.449 & 0.952 &  \\
+insured_age & 0.991 & 0.969 & 1.015 & 0.468 &  \\
+log_dist & 1.065 & 0.684 & 1.658 & 0.782 &  \\
+log_time & 1.664 & 0.949 & 2.919 & 0.076 &  \\
+braking_score_10 & 1.067 & 0.962 & 1.183 & 0.219 &  \\
+acceleration_score_10 & 1.045 & 0.967 & 1.130 & 0.267 &  \\
+corner_score_10 & 0.969 & 0.884 & 1.061 & 0.493 &  \\
+night_share & 1.840 & 0.835 & 4.059 & 0.131 &  \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize Heteroskedasticity-robust standard errors. Scores are scaled per 10 points.} \\
+\end{tabular}
+\end{table}

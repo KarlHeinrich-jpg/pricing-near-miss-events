@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\caption{Frequency model comparison: GLM versus machine learning.}
+\label{tab:model_comparison}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Deviance & RMSE & MAE & Gini & Lift10 \\
+\midrule
+Poisson GLM & 0.234 & 0.210 & 0.080 & 0.565 & 4.006 \\
+LightGBM & 0.172 & 0.182 & 0.064 & 0.749 & 6.395 \\
+XGBoost & 0.165 & 0.179 & 0.062 & 0.766 & 6.691 \\
+CatBoost & 0.164 & 0.177 & 0.062 & 0.761 & 6.691 \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize All models are evaluated on the same 15,000-policy test sample.} \\
+\end{tabular}
+\end{table}

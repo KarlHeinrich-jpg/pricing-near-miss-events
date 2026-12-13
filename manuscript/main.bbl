@@ -1,0 +1,175 @@
+\begin{thebibliography}{}
+
+\bibitem[\protect\citeauthoryear{{Actuarial Standards Board}}{{Actuarial
+  Standards Board}}{2010}]{asb2010asop41}
+{Actuarial Standards Board}. 2010.
+\newblock Actuarial standard of practice no. 41: Actuarial communications.
+\newblock Technical report, Actuarial Standards Board, Washington, DC.
+
+\bibitem[\protect\citeauthoryear{{Actuarial Standards Board}}{{Actuarial
+  Standards Board}}{2019}]{asb2019asop56}
+{Actuarial Standards Board}. 2019.
+\newblock Actuarial standard of practice no. 56: Modeling.
+\newblock Technical report, Actuarial Standards Board, Washington, DC.
+
+\bibitem[\protect\citeauthoryear{Apley and Zhu}{Apley and
+  Zhu}{2020}]{apley2020visualizing}
+Apley, Daniel~W. and Jingyu Zhu. 2020.
+\newblock Visualizing the effects of predictor variables in black box
+  supervised learning models.
+\newblock {\em Journal of the Royal Statistical Society: Series B (Statistical
+  Methodology)\/}~{\em 82\/}(4), 1059--1086.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1111/rssb.12377}{\detokenize{10.1111/rssb.12377}}}.
+
+\bibitem[\protect\citeauthoryear{Athey, Tibshirani, and Wager}{Athey
+  et~al.}{2019}]{athey2019generalized}
+Athey, Susan, Julie Tibshirani, and Stefan Wager. 2019.
+\newblock Generalized random forests.
+\newblock {\em The Annals of Statistics\/}~{\em 47\/}(2), 1148--1178.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1214/18-AOS1709}{\detokenize{10.1214/18-AOS1709}}}.
+
+\bibitem[\protect\citeauthoryear{Ayuso, Guill{\'e}n, and Nielsen}{Ayuso
+  et~al.}{2019}]{ayuso2019improving}
+Ayuso, Mercedes, Montserrat Guill{\'e}n, and Jens~Perch Nielsen. 2019.
+\newblock Improving automobile insurance ratemaking using telematics:
+  incorporating mileage and driver behaviour data.
+\newblock {\em Transportation\/}~{\em 46\/}(3), 735--752.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1007/s11116-018-9890-7}{\detokenize{10.1007/s11116-018-9890-7}}}.
+
+\bibitem[\protect\citeauthoryear{Ayuso, Guill{\'e}n, and
+  P{\'e}rez-Mar{\'i}n}{Ayuso et~al.}{2016}]{ayuso2016telematics}
+Ayuso, Mercedes, Montserrat Guill{\'e}n, and Ana~M. P{\'e}rez-Mar{\'i}n. 2016.
+\newblock Telematics and gender discrimination: Some usage-based evidence on
+  whether men's risk of accidents differs from women's.
+\newblock {\em Risks\/}~{\em 4\/}(2), 10.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.3390/risks4020010}{\detokenize{10.3390/risks4020010}}}.
+
+\bibitem[\protect\citeauthoryear{Chen and Guestrin}{Chen and
+  Guestrin}{2016}]{chen2016xgboost}
+Chen, Tianqi and Carlos Guestrin. 2016.
+\newblock Xgboost: A scalable tree boosting system.
+\newblock In {\em Proceedings of the 22nd ACM SIGKDD International Conference
+  on Knowledge Discovery and Data Mining}, pp.\  785--794.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1145/2939672.2939785}{\detokenize{10.1145/2939672.2939785}}}.
+
+\bibitem[\protect\citeauthoryear{Chernozhukov, Chetverikov, Demirer, Duflo,
+  Hansen, Newey, and Robins}{Chernozhukov
+  et~al.}{2018}]{chernozhukov2018double}
+Chernozhukov, Victor, Denis Chetverikov, Mert Demirer, Esther Duflo, Christian
+  Hansen, Whitney Newey, and James Robins. 2018.
+\newblock Double/debiased machine learning for treatment and structural
+  parameters.
+\newblock {\em The Econometrics Journal\/}~{\em 21\/}(1), C1--C68.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1111/ectj.12097}{\detokenize{10.1111/ectj.12097}}}.
+
+\bibitem[\protect\citeauthoryear{Frees, Meyers, and Cummings}{Frees
+  et~al.}{2014}]{frees2014insurance}
+Frees, Edward~W., Glenn Meyers, and A.~David Cummings. 2014.
+\newblock Insurance ratemaking and a gini index.
+\newblock {\em Journal of Risk and Insurance\/}~{\em 81\/}(2), 335--366.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1111/j.1539-6975.2012.01507.x}{\detokenize{10.1111/j.1539-6975.2012.01507.x}}}.
+
+\bibitem[\protect\citeauthoryear{Guill{\'e}n, Nielsen, and
+  P{\'e}rez-Mar{\'i}n}{Guill{\'e}n et~al.}{2021}]{guillen2021near}
+Guill{\'e}n, Montserrat, Jens~Perch Nielsen, and Ana~M. P{\'e}rez-Mar{\'i}n.
+  2021.
+\newblock Near-miss telematics in motor insurance.
+\newblock {\em Journal of Risk and Insurance\/}~{\em 88\/}(3), 569--589.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1111/jori.12340}{\detokenize{10.1111/jori.12340}}}.
+
+\bibitem[\protect\citeauthoryear{Guill{\'e}n, Nielsen, P{\'e}rez-Mar{\'i}n, and
+  Elpidorou}{Guill{\'e}n et~al.}{2020}]{guillen2019near}
+Guill{\'e}n, Montserrat, Jens~Perch Nielsen, Ana~M. P{\'e}rez-Mar{\'i}n, and
+  Valandis Elpidorou. 2020.
+\newblock Can automobile insurance telematics predict the risk of near-miss
+  events?
+\newblock {\em North American Actuarial Journal\/}~{\em 24\/}(1), 141--152.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1080/10920277.2019.1627221}{\detokenize{10.1080/10920277.2019.1627221}}}.
+
+\bibitem[\protect\citeauthoryear{Henckaerts and Antonio}{Henckaerts and
+  Antonio}{2022}]{henckaerts2022added}
+Henckaerts, Roel and Katrien Antonio. 2022.
+\newblock The added value of dynamically updating motor insurance prices with
+  telematics collected driving behavior data.
+\newblock {\em Insurance: Mathematics and Economics\/}~{\em 105}, 79--95.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1016/j.insmatheco.2022.03.011}{\detokenize{10.1016/j.insmatheco.2022.03.011}}}.
+
+\bibitem[\protect\citeauthoryear{Ke, Meng, Finley, Wang, Chen, Ma, Ye, and
+  Liu}{Ke et~al.}{2017}]{ke2017lightgbm}
+Ke, Guolin, Qi~Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei
+  Ye, and Tie-Yan Liu. 2017.
+\newblock Lightgbm: A highly efficient gradient boosting decision tree.
+\newblock In {\em Advances in Neural Information Processing Systems 30}, pp.\
+  3146--3154.
+
+\bibitem[\protect\citeauthoryear{Lindholm, Richman, Tsanakas, and
+  W{\"u}thrich}{Lindholm et~al.}{2022}]{lindholm2022discrimination}
+Lindholm, Mathias, Ronald Richman, Andreas Tsanakas, and Mario~V. W{\"u}thrich.
+  2022.
+\newblock Discrimination-free insurance pricing.
+\newblock {\em ASTIN Bulletin\/}~{\em 52\/}(1), 55--89.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1017/asb.2021.23}{\detokenize{10.1017/asb.2021.23}}}.
+
+\bibitem[\protect\citeauthoryear{Lundberg and Lee}{Lundberg and
+  Lee}{2017}]{lundberg2017unified}
+Lundberg, Scott~M. and Su-In Lee. 2017.
+\newblock A unified approach to interpreting model predictions.
+\newblock In {\em Advances in Neural Information Processing Systems 30}, pp.\
+  4765--4774.
+
+\bibitem[\protect\citeauthoryear{Richman and W{\"u}thrich}{Richman and
+  W{\"u}thrich}{2023}]{richman2023localglmnet}
+Richman, Ronald and Mario~V. W{\"u}thrich. 2023.
+\newblock Localglmnet: interpretable deep learning for tabular data.
+\newblock {\em Scandinavian Actuarial Journal\/}~{\em 2023\/}(1), 71--95.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1080/03461238.2022.2081816}{\detokenize{10.1080/03461238.2022.2081816}}}.
+
+\bibitem[\protect\citeauthoryear{So, Boucher, and Valdez}{So
+  et~al.}{2021}]{so2021synthetic}
+So, Banghee, Jean-Philippe Boucher, and Emiliano~A. Valdez. 2021.
+\newblock Synthetic dataset generation of driver telematics.
+\newblock {\em Risks\/}~{\em 9\/}(4), 58.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.3390/risks9040058}{\detokenize{10.3390/risks9040058}}}.
+
+\bibitem[\protect\citeauthoryear{VanderWeele and Ding}{VanderWeele and
+  Ding}{2017}]{vanderweele2017sensitivity}
+VanderWeele, Tyler~J. and Peng Ding. 2017.
+\newblock Sensitivity analysis in observational research: Introducing the
+  e-value.
+\newblock {\em Annals of Internal Medicine\/}~{\em 167\/}(4), 268--274.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.7326/M16-2607}{\detokenize{10.7326/M16-2607}}}.
+
+\bibitem[\protect\citeauthoryear{Wager and Athey}{Wager and
+  Athey}{2018}]{wager2018estimation}
+Wager, Stefan and Susan Athey. 2018.
+\newblock Estimation and inference of heterogeneous treatment effects using
+  random forests.
+\newblock {\em Journal of the American Statistical Association\/}~{\em
+  113\/}(523), 1228--1242.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1080/01621459.2017.1319839}{\detokenize{10.1080/01621459.2017.1319839}}}.
+
+\bibitem[\protect\citeauthoryear{W{\"u}thrich and Merz}{W{\"u}thrich and
+  Merz}{2023}]{wuthrich2023statistical}
+W{\"u}thrich, Mario~V. and Michael Merz. 2023.
+\newblock {\em Statistical Foundations of Actuarial Learning and its
+  Applications}.
+\newblock Cham, Switzerland: Springer.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1007/978-3-031-12409-9}{\detokenize{10.1007/978-3-031-12409-9}}}.
+
+\end{thebibliography}

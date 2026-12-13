@@ -1,0 +1,29 @@
+\begin{table}[H]
+\centering
+\caption{Loss ratios before and after removing protected attributes from all tariff components.}
+\label{tab:unaware}
+\begin{tabular}{llrrr}
+\toprule
+Attribute & Group & N & Loss ratio (aware) & Loss ratio (unaware) \\
+\midrule
+Sex & Female & 6866 & 0.905 & 0.883 \\
+Sex & Male & 8134 & 1.078 & 1.096 \\
+Region & Rural & 3337 & 0.923 & 0.881 \\
+Region & Urban & 11663 & 1.014 & 1.021 \\
+Vehicle use & Commercial & 413 & 1.188 & 0.980 \\
+Vehicle use & Commute & 7476 & 0.987 & 1.038 \\
+Vehicle use & Farmer & 238 & 0.642 & 0.201 \\
+Vehicle use & Private & 6873 & 1.004 & 0.934 \\
+Age group & 16-25 & 576 & 1.193 & 1.226 \\
+Age group & 26-35 & 2266 & 1.030 & 1.025 \\
+Age group & 36-50 & 4348 & 0.963 & 0.955 \\
+Age group & 51-65 & 4599 & 1.023 & 1.025 \\
+Age group & 66+ & 3211 & 0.855 & 0.856 \\
+Credit quartile & Q1 (low) & 3778 & 1.212 & 1.213 \\
+Credit quartile & Q2 & 3744 & 0.947 & 0.950 \\
+Credit quartile & Q3 & 3755 & 0.544 & 0.539 \\
+Credit quartile & Q4 (high) & 3723 & 0.799 & 0.785 \\
+\bottomrule
+\multicolumn{5}{p{\linewidth}}{\footnotesize Removing sex, region, vehicle use, and territory does not eliminate the group gaps.} \\
+\end{tabular}
+\end{table}

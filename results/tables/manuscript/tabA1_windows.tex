@@ -1,0 +1,22 @@
+\begin{table}[H]
+\centering
+\caption{Scoring-window sensitivity: rank accuracy, premium volatility, and cross-subsidy.}
+\label{tab:windows}
+\begin{tabular}{rlrrrr}
+\toprule
+Window (days) & Prior & Gini & Volatility (\%) & LR top quintile & LR bottom quintile \\
+\midrule
+30 & Portfolio & 0.5657 & 0.47 & 0.950 & 1.252 \\
+60 & Portfolio & 0.5657 & 0.61 & 0.937 & 1.270 \\
+90 & Portfolio & 0.5657 & 0.69 & 0.920 & 1.277 \\
+180 & Portfolio & 0.5654 & 0.84 & 0.882 & 1.294 \\
+365 & Portfolio & 0.5642 & 0.97 & 0.828 & 1.412 \\
+30 & Last year & 0.5654 & 1.95 & 0.980 & 1.221 \\
+60 & Last year & 0.5654 & 2.22 & 0.980 & 1.230 \\
+90 & Last year & 0.5654 & 2.33 & 0.980 & 1.220 \\
+180 & Last year & 0.5654 & 2.40 & 0.979 & 1.218 \\
+365 & Last year & 0.5654 & 2.32 & 0.979 & 1.211 \\
+\bottomrule
+\multicolumn{6}{p{\linewidth}}{\footnotesize Two hundred Monte Carlo replications per window. Volatility is the standard deviation of the change in log premium between two consecutive windows.} \\
+\end{tabular}
+\end{table}

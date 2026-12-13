@@ -1,0 +1,4 @@
+comparison,stat,p,mean_diff_gini
+Traditional + telematics context vs Traditional,0.0,0.001953125,0.20620271062257145
+Traditional + context + NMI vs Traditional,0.0,0.001953125,0.2274500402739498
+Traditional + context + NMI components vs Traditional,0.0,0.001953125,0.22849213040030966

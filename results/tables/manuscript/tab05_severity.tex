@@ -1,0 +1,15 @@
+\begin{table}[H]
+\centering
+\caption{Gamma severity models for policies with positive paid claims.}
+\label{tab:severity}
+\begin{tabular}{lrrrrr}
+\toprule
+Features & Gamma deviance & RMSE & MAE & Mean observed & AIC \\
+\midrule
+Traditional & 2.201 & 5049.541 & 2889.817 & 3571.153 & 51999.648 \\
++ driving context & 2.035 & 4965.069 & 2842.943 & 3571.153 & 51859.129 \\
++ near-miss index & 2.133 & 4958.215 & 2850.780 & 3571.153 & 51769.261 \\
+\bottomrule
+\multicolumn{6}{p{\linewidth}}{\footnotesize The near-miss index improves frequency prediction but not severity prediction.} \\
+\end{tabular}
+\end{table}

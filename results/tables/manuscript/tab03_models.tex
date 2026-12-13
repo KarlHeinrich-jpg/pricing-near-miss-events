@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\caption{Frequency model comparison on the held-out test sample (15,000 policies).}
+\label{tab:model_comparison}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Deviance & RMSE & MAE & Gini & Top-decile lift \\
+\midrule
+Poisson: traditional & 0.268 & 0.216 & 0.085 & 0.346 & 2.463 \\
+Poisson: + context & 0.241 & 0.212 & 0.081 & 0.537 & 3.383 \\
+Poisson: + NMI & 0.234 & 0.210 & 0.080 & 0.565 & 4.006 \\
+Poisson: + NMI components & 0.234 & 0.210 & 0.080 & 0.566 & 3.932 \\
+LightGBM & 0.172 & 0.182 & 0.064 & 0.749 & 6.395 \\
+XGBoost & 0.165 & 0.179 & 0.062 & 0.766 & 6.691 \\
+CatBoost & 0.164 & 0.177 & 0.062 & 0.761 & 6.691 \\
+CANN & 0.222 & 0.204 & 0.076 & 0.608 & 4.377 \\
+\bottomrule
+\multicolumn{6}{p{\linewidth}}{\footnotesize Poisson deviance and errors are for annual claim counts. Machine-learning models are calibrated to the validation-sample total.} \\
+\end{tabular}
+\end{table}

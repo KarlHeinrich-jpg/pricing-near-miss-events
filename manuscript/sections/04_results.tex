@@ -1,0 +1,146 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Predictive Value of the Near-Miss Index}
+
+Table~\ref{tab:model_comparison} reports the test-sample performance of the frequency models, and Figure~\ref{fig:nearmiss} shows the near-miss gradient and the resulting discrimination. The traditional Poisson model has a Poisson deviance of 0.268 and a Gini of 0.346. Adding driving context lowers the deviance to 0.241 and raises the Gini to 0.537. Adding the near-miss index lowers the deviance to 0.234 and raises the Gini to 0.565. The incremental Gini of 0.028 is economically meaningful: it is roughly one-tenth of the total Gini of the context model. The top-decile lift rises from 2.5 in the traditional model to 4.0 in the near-miss model.
+
+The near-miss coefficient is large and precise. Table~\ref{tab:coef} reports the main Poisson coefficients. A one-standard-deviation increase in the NMI raises the claim frequency by a factor of 1.83 (95\% CI 1.73--1.94, $p<0.001$). The mileage elasticity is 1.03, close to the proportionality predicted by a pure exposure model. Weekend driving and rush-hour driving have negative coefficients conditional on mileage and behaviour: a ten-percentage-point increase in the weekend share lowers the claim rate by about 20\%, and a ten-percentage-point increase in the rush-hour share lowers it by about 8\%. Night driving is not statistically distinguishable from zero (IRR 1.53, 95\% CI 0.16--14.72, $p=0.711$). Credit score is negative (IRR 0.82 per standard deviation) and urban location is positive (IRR 1.24). Sex, marital status, and vehicle use are not significant once behaviour and context are included.
+
+The incremental value is stable across repeated splits. In ten 70/30 splits, the mean Gini is 0.334 for the traditional model, 0.540 for the context model, and 0.561 for the near-miss model. The paired difference between the near-miss model and the traditional model is 0.227 (Wilcoxon $p=0.002$), and the difference between the context model and the traditional model is 0.206 ($p=0.002$). The near-miss index adds about 0.02 Gini points on top of context in every split.
+
+The near-miss index is a frequency signal, not a severity signal. Table~\ref{tab:severity} reports the Gamma severity models. Driving context improves the Gamma deviance from 2.201 to 2.035, but adding the NMI worsens it to 2.133. The result is consistent with the mechanism: harsh events change the probability of a claim, not the conditional size of a claim. A two-part pure premium that combines the frequency, positive-payment, and severity models has a Gini of 0.634 and a loss ratio of 0.999 on the test sample.
+
+The gradient-boosting models improve prediction substantially. LightGBM reaches a deviance of 0.172 and a Gini of 0.749; XGBoost reaches 0.165 and 0.766; CatBoost reaches 0.164 and 0.761. The top-decile lift rises to 6.4--6.7. The improvement over the Poisson model is large because the boosting models capture nonlinearities and interactions that the linear predictor misses. A combined actuarial neural network (CANN) reaches a deviance of 0.222 and a Gini of 0.608: it improves on the GLM but not on the trees, which is the expected accuracy--interpretability trade-off for a model with a linear actuarial component. The models are calibrated to the validation-sample claim total before evaluation; the calibration factors are 1.46 for LightGBM, 1.35 for XGBoost, and 1.29 for CatBoost (Appendix~A.1). The need for calibration is itself informative: the uncalibrated boosting models underpredict the mean claim rate by 22--32\%, even though they rank policies well.
+
+\input{../results/tables/manuscript/tab03_models}
+\input{../results/tables/manuscript/tab04_coef}
+\input{../results/tables/manuscript/tab05_severity}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig01_nearmiss.pdf}
+\caption{The near-miss signal and model discrimination. Panel (a) shows the claim rate by quintile of the near-miss index, with 95\% confidence intervals. Panel (b) shows Lorenz curves for the traditional Poisson model, the full Poisson model with the near-miss index, and LightGBM. Panel (c) shows decile lift for the full Poisson model and LightGBM. Panel (a) uses all 100,000 policies; panels (b) and (c) use the 15,000-policy test sample.}
+\label{fig:nearmiss}
+\end{figure}
+
+\subsection{What the Model Uses: SHAP and ALE}
+
+Figure~\ref{fig:shap} reports SHAP values for the compact LightGBM model. Mileage is the most important feature, with a mean absolute SHAP value of 1.15 log points. Days used per week (0.28), territory (0.26), the near-miss index (0.25), credit score (0.25), and weekend share (0.23) follow. The near-miss index is therefore the fourth most important feature in a model that already contains mileage and driving context, and it is the most important behavioural feature after the context variables.
+
+The beeswarm plot shows a clear monotone pattern. High NMI values (yellow) have positive SHAP values, and low values (purple) have negative SHAP values. The spread is wide: the top decile of the index adds about 0.5 log points to the predicted rate, while the bottom decile subtracts about 0.4. The pattern is not an artifact of a few extreme policies; the points are densely distributed across the index range.
+
+Figure~\ref{fig:ale} reports ALE curves for the compact model. The NMI curve is almost linear over the central range and steepens at the top. Across the full support, the ALE spans about 2.4 log points, from $-1.1$ at the bottom to $+1.2$ at the top; the 10th-to-90th-percentile range is about 0.65 log points. The convexity is consistent with a tail-risk mechanism: the highest near-miss scores are disproportionately associated with claims. The credit-score curve is the opposite: higher credit scores lower the predicted rate, with a steep drop above the median. The mileage curve is flat below about 400 miles per year and rises sharply above 1,000 miles; the flat region reflects very low exposure, where the model has little information. The weekend-share curve is non-monotone: moderate weekend driving is associated with higher risk than either very low or very high weekend driving. The latter pattern should be read with care because high weekend shares are rare.
+
+The contrast between the NMI and night driving is instructive. Night driving has a small SHAP contribution (0.10) and a flat ALE curve, consistent with the null coefficient in the Poisson model. The behaviour that the tariff would reward---less night driving---is not the behaviour that the model finds associated with claims once mileage and context are controlled. The behaviour that is associated with claims---harsh braking, acceleration, and turning---is also the behaviour that a coaching program can change.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig02_shap.pdf}
+\caption{SHAP summary for the compact LightGBM model. Each point is a policy; the horizontal axis is the SHAP value in log claim-rate units, and the colour is the feature value. Features are ordered by mean absolute SHAP value. The compact model includes traditional factors, driving context, and the near-miss index.}
+\label{fig:shap}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig03_ale.pdf}
+\caption{Accumulated local effects for the compact LightGBM model. The vertical axis is the effect on the log claim rate; the shaded band is a 95\% bootstrap interval based on 30 resamples. Panel (a) shows the near-miss index, panel (b) weekend driving, panel (c) log mileage, and panel (d) credit score.}
+\label{fig:ale}
+\end{figure}
+
+\subsection{Dynamic Pricing}
+
+Table~\ref{tab:dynamic} and Figure~\ref{fig:dynamic} report the behaviour-shock simulation. In the static tariff, the treated group has a loss ratio of 0.923 in months 7--12: the 30\% reduction in harsh braking lowers claims, but the premium does not move, so the group overpays. In the quarterly-updated tariff, the loss ratio rises to 0.970. The untreated group is essentially unaffected (0.995 static versus 0.998 dynamic). The average detection lag is 1.09 quarters, and the standard deviation of quarterly log-premium changes is 2.1\%. The dynamic tariff therefore closes about 60\% of the treated group's loss-ratio gap within one quarter, at the cost of modest premium volatility.
+
+The scoring-window sensitivity analysis is reported in Appendix~A.2. The Gini index is essentially flat across 30-, 60-, 90-, 180-, and 365-day windows (0.565 in all cases). The near-miss component is a small part of the total premium, so changing the window does not change the cross-sectional ranking much. The window does change premium volatility and the degree of cross-subsidy. With a portfolio prior, volatility rises from 0.47\% for a 30-day window to 0.97\% for a 365-day window; with a last-year prior, it rises from 1.95\% to 2.40\%. The top premium quintile has a loss ratio of 0.95 at 30 days and 0.83 at 365 days, while the bottom quintile has a loss ratio of 1.25 and 1.41. Shorter windows compress the premium schedule toward the mean, which reduces volatility but increases cross-subsidy from low-risk to high-risk policies.
+
+The two simulations point to a coherent interpretation. The value of dynamic pricing is not that it ranks policies better in a cross-section; the value is that it responds to change. A tariff that updates quarterly corrects a loss ratio after a behaviour change within about one quarter. The cost is premium volatility and the need for a credibility rule that prevents short windows from overreacting to noise. The insurer's choice of window is therefore a choice about how much cross-subsidy to tolerate, not about how well the tariff ranks risk.
+
+\input{../results/tables/manuscript/tab06_dynamic}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{fig04_dynamic.pdf}
+\caption{Dynamic pricing after a behaviour change and across scoring windows. Panel (a) shows the loss ratio in months 7--12 for treated and untreated policies under a static annual premium and a quarterly-updated premium. Panel (b) shows premium volatility by scoring window under a portfolio prior and a last-year prior. Panel (c) shows the loss ratio of the top and bottom premium quintiles by scoring window under a portfolio prior. The simulation uses 150 Monte Carlo replications for the behaviour shock and 200 for the window analysis.}
+\label{fig:dynamic}
+\end{figure}
+
+\subsection{Causal Effects versus Proxies}
+
+Table~\ref{tab:dml} and Figure~\ref{fig:causal} report the DML estimates. A one-standard-deviation increase in harsh braking raises the annual claim rate by 0.0107 claims per policy-year (95\% CI 0.0087--0.0126), which is 22\% of the mean rate. Harsh acceleration raises it by 0.0046 (+9\%), sharp turns by 0.0058 (+12\%), and the composite NMI by 0.0211 (+43\%). The placebo distribution is centred at zero (mean 0.00007, 95\% interval $-0.0010$ to $0.0009$). The estimates are stable across control sets: the braking effect is 0.0129 with no controls, 0.0109 with traditional factors, 0.0156 with context, and 0.0106 with the other behaviour scores. The E-value for the braking effect is 1.73, meaning that an unmeasured confounder would need to be associated with both braking and claims by a risk ratio of at least 1.73 to explain away the estimate. The E-values for the composite index and credit score are 2.21 and 2.05.
+
+The positive control behaves as expected. Log mileage has a positive and highly significant effect (0.0338, 95\% CI 0.0321--0.0355). The elasticity implied by the linear approximation is 0.68, lower than the Poisson elasticity of 1.03. The difference reflects the different estimands: the DML model estimates an additive effect on the claim rate with flexible nuisance functions and a winsorised outcome, while the Poisson model estimates a multiplicative effect on the count. The positive control confirms the sign and significance of the procedure, not its exact magnitude.
+
+The pattern across signals is the paper's central result. Harsh braking, acceleration, and turning are positive, significant, and manipulable: a driver can change them, and the change is associated with lower claims. Night driving is manipulable but has no adjusted effect (0.064, 95\% CI $-0.046$ to $0.174$, $p=0.254$). Credit score has a strong negative effect ($-0.0129$, $-26\%$), and urban location has a positive effect (+12\%), but neither is manipulable in the short run. They are proxies for risk, not levers. Table~\ref{tab:classification} summarizes the classification.
+
+The causal forest shows meaningful heterogeneity. The CATE for harsh braking is 0.0200 for drivers aged 25 or younger, 0.0165 for ages 26--50, and 0.0109 for ages above 50. It is 0.0103 for private vehicles, 0.0166 for commuting vehicles, and 0.0217 for commercial vehicles. Urban and rural drivers have similar CATEs (0.0139 versus 0.0133), as do women and men (0.0145 versus 0.0131). The age and vehicle-use gradients are consistent with the idea that harsh braking is a stronger signal for younger and higher-exposure drivers. The forest intervals are wide, especially in the commercial group (413 policies).
+
+\begin{table}[H]
+\centering
+\caption{Classification of telematics and rating signals by predictive and causal content.}
+\label{tab:classification}
+\begin{tabular}{lccl}
+\toprule
+Signal & DML effect & Manipulable & Classification \\
+\midrule
+Harsh braking & $+0.011^{***}$ & Yes & Causal lever \\
+Harsh acceleration & $+0.005^{***}$ & Yes & Causal lever \\
+Sharp turns & $+0.006^{***}$ & Yes & Causal lever \\
+Near-miss index & $+0.021^{***}$ & Yes & Causal lever \\
+Night driving & $+0.064$ & Yes & Noise / weak proxy \\
+Credit score & $-0.013^{***}$ & No & Non-manipulable proxy \\
+Urban location & $+0.006^{**}$ & No & Non-manipulable proxy \\
+Log mileage & $+0.034^{***}$ & Partly & Exposure (mechanical) \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\footnotesize Notes: DML effects are claims per policy-year per standard deviation, with significance from the estimates in Table~\ref{tab:dml}. ``Manipulable'' refers to whether a driver can change the signal in the short run. The classification is descriptive and depends on the observed control set.
+\end{flushleft}
+\end{table}
+
+\input{../results/tables/manuscript/tab07_dml}
+\input{../results/tables/manuscript/tab08_cate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig05_causal.pdf}
+\caption{Confounder-adjusted effects and heterogeneity. Panel (a) shows DML estimates per standard deviation as a percentage of the mean claim rate, with 95\% confidence intervals; night driving is omitted because its interval is too wide to display. Panel (b) shows causal-forest CATEs for harsh braking by age group. Panel (c) shows CATEs by vehicle use. Estimates are conditional on observed confounders.}
+\label{fig:causal}
+\end{figure}
+
+\subsection{Fairness and Proxy Discrimination}
+
+Table~\ref{tab:proxy} and Figure~\ref{fig:fairness} report the proxy-predictability results. Telematics features alone predict urban location with an AUC of 0.804, age 25 or younger with 0.823, commercial vehicle use with 0.856, high credit with 0.703, and sex with 0.657. Region, age, and vehicle use are the substantial cases: a model that never sees them can still identify them from how and where a person drives. Adding traditional non-protected features raises the AUCs to 0.846, 1.000, and 1.000, but the latter two are trivial because age and vehicle use are themselves traditional features. The telematics-only results are the relevant ones for the proxy argument.
+
+Table~\ref{tab:groups} reports group loss ratios under the full tariff. Women have a loss ratio of 0.905 and men 1.078; rural drivers 0.923 and urban drivers 1.014; farmers 0.642, private drivers 1.004, commuters 0.987, and commercial users 1.188; drivers aged 16--25 have 1.193 and drivers aged 66 and over 0.855. The credit-quartile gradient is the steepest: the lowest quartile has a loss ratio of 1.212 and the third quartile 0.544. A loss ratio below one means the group pays more than its claims; a ratio above one means it pays less. The pattern reflects a tariff that prices several correlated characteristics, some of which are protected or quasi-protected.
+
+The unawareness test shows that removing protected attributes does not fix the problem. When sex, region, vehicle use, and territory are removed from the frequency, positive-payment, and severity components, the female loss ratio moves from 0.905 to 0.883 and the male ratio from 1.078 to 1.096. The rural ratio moves from 0.923 to 0.881, and the urban ratio from 1.014 to 1.021. The young-driver ratio moves from 1.193 to 1.226, and the old-driver ratio from 0.855 to 0.856. The gaps persist because the remaining variables---mileage, driving context, near-miss behaviour, and credit---carry the same information. Removing the labels does not remove the signal.
+
+The premium decomposition shows how much of the age gap comes from the near-miss index. The near-miss contribution to the log premium is $+0.121$ for drivers aged 16--25, $+0.105$ for ages 26--35, $+0.075$ for ages 36--50, $-0.049$ for ages 51--65, and $-0.126$ for ages 66 and over. The gap between the youngest and oldest groups is 0.247 log points, or about 28\% of the premium, attributable to the near-miss component alone. Traditional factors contribute little to the age gradient; driving context contributes about 0.14 log points for the youngest group and $-0.20$ for the oldest. The near-miss index is therefore not a neutral measure of behaviour: it is correlated with age, and it transmits that correlation into the premium.
+
+The equalized-odds gaps tell a similar story. For the high-risk classification (top 10\% of predicted premium), the true-positive-rate gap is 0.454 across age groups, 0.495 across vehicle-use groups, 0.569 across credit quartiles, 0.234 across regions, and 0.051 across sexes. The demographic-parity gaps are 0.183, 0.157, 0.247, 0.051, and 0.002, respectively. These gaps are descriptive, but they show that the tariff's high-risk flag is not equally accurate across groups.
+
+\input{../results/tables/manuscript/tab09_proxy}
+\input{../results/tables/manuscript/tab10_groups}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig06_fairness.pdf}
+\caption{Fairness and proxy audit. Panel (a) shows the out-of-fold AUC for predicting each protected attribute from telematics features only. Panel (b) compares group loss ratios under the full tariff (aware) and a tariff that removes sex, region, vehicle use, and territory from every component (unaware). Panel (c) decomposes the mean log premium by age group into traditional, driving-context, and near-miss contributions.}
+\label{fig:fairness}
+\end{figure}
+
+\subsection{Real-Data Validation}
+
+Table~\ref{tab:external} and Figure~\ref{fig:external} report the French validation. The traditional model has an in-sample AUC of 0.596 and a pseudo-$R^2$ of 0.011. Adding the telematics scores raises the AUC to 0.609 and the pseudo-$R^2$ to 0.025; the likelihood-ratio test for the four telematics variables is 12.46 ($p=0.014$). Adding the overall driving score raises the AUC to 0.623 and yields an odds ratio of 0.850 per 10 points (95\% CI 0.759--0.951, $p=0.004$): a better overall driving score is associated with lower claim odds. The braking and acceleration scores have odds ratios above one (1.067 and 1.045), but their confidence intervals include one; the cornering score is below one (0.969). The cross-validated AUC does not improve (0.573 traditional versus 0.572 with telematics), which reflects the small sample and the aggregated scores.
+
+The French evidence is directional: it supports the sign of the overall driving-score association and the joint significance of the telematics block, but it cannot validate the intensity-weighted construction because the French data report only aggregate scores.
+
+\input{../results/tables/manuscript/tab11_external}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{fig07_external.pdf}
+\caption{Real-data validation on the French telematics portfolio ($n=1{,}177$). Odds ratios and 95\% confidence intervals from a logistic claim model with heteroskedasticity-robust standard errors. Scores are scaled per 10 points. The overall driving score is from a separate specification that adds it to the telematics model.}
+\label{fig:external}
+\end{figure}

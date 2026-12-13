@@ -1,0 +1,48 @@
+\section*{Appendix}
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+\addcontentsline{toc}{section}{Appendix}
+
+\subsection*{A.1. Robustness of the Near-Miss Construction}
+\label{app:robust}
+
+Table~\ref{tab:altindex} reports four alternative constructions of the near-miss index. The weighted index used in the main text has an incidence-rate ratio of 1.831 and a test-sample Gini of 0.5654. An unweighted event count, which gives every event the same weight, produces 1.823 and 0.5649. The first principal component of the three standardised log scores produces 1.418 and 0.5654. A braking-only index produces 1.585 and 0.5606. All four constructions are positive, precise, and economically meaningful. The braking-only index is weaker, which supports the decision to combine braking, acceleration, and turning rather than relying on a single behaviour.
+
+Table~\ref{tab:offset} reports the exposure-offset robustness. Replacing the policy-year offset with a mileage offset changes the near-miss incidence-rate ratio from 1.831 to 1.855 and the Gini from 0.5654 to 0.5578. The near-miss effect is robust to how exposure is measured.
+
+The gradient-boosting models required calibration to the validation-sample claim total. The factors are 1.46 for LightGBM, 1.35 for XGBoost, 1.29 for CatBoost, and 1.24 for the compact interpretability model. The uncalibrated models rank policies well but underpredict the mean claim rate. We report calibrated metrics in the main text and treat the calibration step as part of the model-development process.
+
+\input{../results/tables/manuscript/tabA5_alt}
+\input{../results/tables/manuscript/tabA6_offset}
+
+\subsection*{A.2. Scoring-Window Sensitivity}
+\label{app:windows}
+
+Table~\ref{tab:windows} reports the scoring-window simulation. The Gini index is essentially flat across windows, while premium volatility and cross-subsidy vary. With a portfolio prior, the standard deviation of the change in log premium rises from 0.47\% at 30 days to 0.97\% at 365 days. With a last-year prior, it rises from 1.95\% to 2.40\%. The top premium quintile has a loss ratio between 0.95 and 0.83, and the bottom quintile between 1.25 and 1.41. Shorter windows compress the premium schedule toward the mean and increase cross-subsidy from low-risk to high-risk policies.
+
+\input{../results/tables/manuscript/tabA1_windows}
+
+\subsection*{A.3. Frequency-Model Diagnostics}
+\label{app:diag}
+
+Table~\ref{tab:diag} reports the frequency-model diagnostics. The method-of-moments negative-binomial parameter is at the Poisson boundary, and the zero-inflated Poisson model has a higher AIC than the Poisson model (22,494.6 versus 22,453.4). We therefore use the Poisson model as the main frequency specification. The dispersion test rejects equidispersion at the 1\% level, but the estimated overdispersion parameter is negative, and the predicted rates from the negative-binomial and Poisson models are nearly identical. The rejection is driven by the heavy right tail rather than by a systematic mean--variance relationship.
+
+\input{../results/tables/manuscript/tabA2_diag}
+
+\subsection*{A.4. Stability of the Braking Effect}
+\label{app:stability}
+
+Table~\ref{tab:stability} reports the braking effect under progressively larger control sets. The estimate is 0.0129 with no controls, 0.0109 with traditional factors, 0.0156 with driving context, and 0.0106 with the other behaviour scores. The estimate is stable in the range 0.011--0.016. The E-value of 1.73 bounds the strength of an unmeasured confounder that would be needed to explain the estimate away.
+
+\input{../results/tables/manuscript/tabA3_stability}
+
+\subsection*{A.5. Unawareness Test}
+\label{app:unaware}
+
+Table~\ref{tab:unaware} reports the loss ratios of the aware and unaware tariffs for all groups. Removing sex, region, vehicle use, and territory from every component does not close the gaps. The female loss ratio moves from 0.905 to 0.883, the male ratio from 1.078 to 1.096, the rural ratio from 0.923 to 0.881, and the urban ratio from 1.014 to 1.021. The young-driver ratio moves from 1.193 to 1.226, and the old-driver ratio from 0.855 to 0.856. The credit-quartile gaps are essentially unchanged. The remaining variables carry the protected information.
+
+\input{../results/tables/manuscript/tabA4_unaware}
+
+\subsection*{A.6. Reproducibility}
+
+The analysis uses the public \texttt{catelematic13} and \texttt{fretelematic} datasets from the \texttt{CASdatasets} R package. The Python pipeline loads the \texttt{.rda} files, constructs the features, estimates the models, and writes the tables and figures. The random seed is fixed at 20240613. The full coefficient table for the main Poisson model, the SHAP values, the ALE grids, and the simulation draws are available in the replication package. The code is organized as a sequence of numbered scripts: data preparation, frequency--severity models, machine learning and interpretability, dynamic pricing, causal estimation, fairness, external validation, figures, tables, and robustness checks.

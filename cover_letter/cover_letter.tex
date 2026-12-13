@@ -1,0 +1,49 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=0.9in]{geometry}
+\usepackage{mathptmx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{flushright}
+13 December 2026
+\end{flushright}
+
+\noindent
+Editor-in-Chief\\
+\emph{Risks} (MDPI)\\
+Basel, Switzerland
+
+\vspace{0.6em}
+\noindent
+\textbf{Re: Submission of ``Pricing Near-Miss Events: Actuarial Value, Behavioural Content, and Fairness in Usage-Based Insurance''}
+
+\vspace{0.6em}
+\noindent
+Dear Editor-in-Chief,
+
+We are pleased to submit our manuscript for consideration as an Article in \emph{Risks}. The manuscript is co-authored by Kangcheng Mei and Yile Wang, both at the School of Economics, Beijing Technology and Business University; Yile Wang is the corresponding author.
+
+\textbf{Why the manuscript fits the scope of \emph{Risks}.} \emph{Risks} publishes research on insurance risk, actuarial pricing, risk classification, and model governance. Our paper is written for that audience. It treats near-miss telematics as a rating factor and asks three actuarial questions: whether the signal improves risk classification, whether it supports a defensible price, and how it distributes costs across policyholders. The analysis uses frequency--severity models, the Gini index and lift, two-part pure premiums, loss ratios, premium volatility, and a dynamic pricing simulation. The fairness audit connects the pricing results to the actuarial standards on communications and modeling (ASOP 41 and 56) and to the debate on discrimination-free insurance pricing. The topic is timely for \emph{Risks} readers: usage-based insurance is expanding, telematics data are becoming a standard rating input, and insurers and regulators need evidence on both the actuarial value and the distributional effects of these tariffs.
+
+\textbf{What the paper finds.} The manuscript builds an intensity-weighted near-miss index from binned harsh braking, acceleration, and turning in the public synthetic Canadian \texttt{catelematic13} portfolio (100,000 policies). The index raises the Gini from 0.537 to 0.565 over traditional factors and driving context, and gradient boosting reaches 0.75--0.77. Double/debiased machine learning estimates imply that harsh braking raises the annual claim rate by 22\% per standard deviation, while night driving has no adjusted effect and credit score and urban location behave as non-manipulable proxies. A quarterly-updated premium corrects the loss ratio of drivers who improve braking by 30\% from 0.923 to 0.970 within one quarter, at a cost of 2.1\% premium volatility. Telematics predicts region, age, and vehicle use with AUCs of 0.80--0.86, and removing protected attributes from every tariff component does not close group loss-ratio gaps; it widens the rural gap. A small real French telematics portfolio provides a directional external check.
+
+The paper contributes a transparent near-miss construction that does not require trip-level GPS traces, a separation of predictive from confounder-adjusted content, and a fairness audit that links actuarial value to distributional effects. A complete replication package accompanies the manuscript: all code, the public raw data, the processed analysis files, the figures, and the tables.
+
+\textbf{Declarations.} The manuscript is original, has not been published previously, and is not under consideration by another journal. Both authors have read and approved the submitted version and agree to its submission to \emph{Risks}. The authors declare no conflict of interest. The data are public and distributed in the \texttt{CASdatasets} R package; the replication code and generated results are included with the submission.
+
+We would be grateful if you would consider the manuscript for publication in \emph{Risks}.
+
+\vspace{0.8em}
+\noindent
+Sincerely,
+
+\vspace{0.5em}
+\noindent
+\textbf{Kangcheng Mei} (first author) \quad 2501060201@st.btbu.edu.cn\\
+\textbf{Yile Wang} (corresponding author) \quad 2401050128@st.btbu.edu.cn\\
+School of Economics, Beijing Technology and Business University, Beijing, China
+
+\end{document}

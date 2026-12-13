@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering
+\caption{Predictability of protected attributes from telematics signals (out-of-fold AUC).}
+\label{tab:proxy}
+\begin{tabular}{lll}
+\toprule
+Target & Telematics only & + traditional \\
+\midrule
+Sex (female) & 0.657 (0.004) & 0.683 (0.004) \\
+Region (urban) & 0.804 (0.003) & 0.846 (0.004) \\
+Car use (commercial) & 0.856 (0.012) & 1.000 (0.000) \\
+Age $\leq$ 25 & 0.823 (0.007) & 1.000 (0.000) \\
+High credit score & 0.703 (0.004) & 1.000 (0.000) \\
+\bottomrule
+\multicolumn{3}{p{\linewidth}}{\footnotesize Mean and standard deviation across five stratified folds. AUC = 0.5 is no better than chance.} \\
+\end{tabular}
+\end{table}

@@ -1,0 +1,2 @@
+Model,Features,Gini,RMSE,MAE,LossRatio
+Two-part pure premium,Traditional + context + NMI,0.6344977265384906,1266.597507181991,259.79673456874076,0.9987866892921802

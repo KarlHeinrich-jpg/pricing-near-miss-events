@@ -1,0 +1,21 @@
+# Python environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# Submission archives (the repository itself is the replication package)
+submission/
+
+# LaTeX build artefacts
+*.aux
+*.log
+*.out
+*.spl
+*.blg
+*.synctex.gz
+
+# OS files
+.DS_Store
+
+# CatBoost logs
+catboost_info/

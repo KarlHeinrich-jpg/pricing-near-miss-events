@@ -1,0 +1,94 @@
+\section{Materials and Methods}
+\label{sec:methods}
+
+\subsection{Near-Miss Index}
+
+The telematics file reports counts of harsh events in intensity bins rather than a single score. We aggregate the bins into an intensity-weighted event rate. For behaviour $b \in \{\text{acceleration}, \text{braking}, \text{turning}\}$ and intensity bin $k$, let $N_{b,k}$ be the number of events per 1,000 miles. The weighted score is
+\begin{equation}
+S_b = \sum_{k} \frac{k}{k_0(b)}\, N_{b,k},
+\label{eq:score}
+\end{equation}
+where $k_0=6$ mph/s for acceleration and braking and $k_0=8$ for turning. The weights are proportional to the event intensity, so a 14 mph/s braking event counts 2.33 times as much as a 6 mph/s event. The raw count $\sum_k N_{b,k}$ is a special case with equal weights.
+
+The weighted scores are right-skewed, with a long upper tail. We take $\log(1+S_b)$ and standardise each component on the training sample,
+\begin{equation}
+Z_b = \frac{\log(1+S_b) - \mu_b}{\sigma_b},
+\label{eq:zscore}
+\end{equation}
+where $\mu_b$ and $\sigma_b$ are the training-sample mean and standard deviation. The near-miss index in Equation~\eqref{eq:nmi} is the average of the three standardised components,
+\begin{equation}
+\text{NMI} = \frac{1}{3}\left(Z_{\text{accel}} + Z_{\text{brake}} + Z_{\text{turn}}\right).
+\label{eq:nmi}
+\end{equation}
+The index is expressed in standard-deviation units. A one-unit increase is a one-standard-deviation increase in the average standardised log event rate.
+
+The construction uses the intensity information rather than discarding it by summing bins, limits the influence of high-event policies through the log transform, and puts the three behaviours on a common scale. Appendix~A.1 reports alternatives: equal weights, raw counts, and the first principal component.
+
+We also define three driving-context variables. The night-driving share is the sum of the shares of driving in the 2 a.m., 3 a.m., and 4 a.m. hours. The rush-hour share is the sum of the morning and afternoon rush-hour shares. The weekend share is the share of driving on Saturday and Sunday. These variables describe when and how much a person drives; they are not near-miss events.
+
+\subsection{Frequency and Severity Models}
+
+Let $Y_i$ be the number of claims of policy $i$ and $E_i$ its exposure in policy-years. The Poisson frequency model is
+\begin{equation}
+Y_i \mid \boldsymbol{x}_i \sim \text{Poisson}\left(E_i \exp(\boldsymbol{x}_i^\top \boldsymbol{\beta})\right),
+\label{eq:poisson}
+\end{equation}
+so that $\log E_i$ enters as an offset. We estimate three nested specifications. The traditional specification includes age (linear and quadratic), sex, vehicle age, marital status, vehicle use, credit score, region, territory, and years without claims. The telematics-context specification adds log mileage, days used per week, weekend share, rush-hour share, and night-driving share. The near-miss specification adds the NMI.
+
+We also estimate a negative-binomial model, a zero-inflated Poisson model, and a Gamma severity model. The negative-binomial model allows the variance to exceed the mean; the zero-inflated model allows a separate zero-claim process. The severity model in Equation~\eqref{eq:gamma} is estimated on policies with positive paid claims, with the average claim amount as the outcome and the number of claims as frequency weights:
+\begin{equation}
+\bar{C}_i \mid Y_i>0 \sim \text{Gamma}\left(\mu_i, \phi\right), \qquad
+\log \mu_i = \boldsymbol{z}_i^\top \boldsymbol{\gamma}.
+\label{eq:gamma}
+\end{equation}
+The two-part pure premium combines the expected frequency, the probability of a positive payment conditional on a claim, and the expected positive severity. The pure premium is used for the pricing comparison.
+
+Models are estimated on 70\% of the policies, tuned on 15\%, and evaluated on the remaining 15\%. The split is stratified by claim count (zero, one, two or more). Because the data have no policyholder identifier and no duplicate rows, a random split does not create the leakage that arises when the same driver appears in training and test samples. We report Poisson deviance, root mean squared error, mean absolute error, the Gini index, top-decile lift, and calibration by decile. The Gini index is computed from the Lorenz curve of claims ordered by predicted risk \citep{frees2014insurance}. To assess whether the incremental value of the near-miss index is stable, we repeat the 70/30 split ten times and compare the Gini indices with a paired Wilcoxon test.
+
+\subsection{Machine Learning and Interpretability}
+
+We fit three gradient-boosting models: LightGBM \citep{ke2017lightgbm}, XGBoost \citep{chen2016xgboost}, and CatBoost. The frequency target is the claim rate $Y_i/E_i$, and the Poisson objective is weighted by exposure. This is numerically equivalent to a count model with a log-exposure offset. Hyperparameters are selected on the validation sample by Poisson deviance. Because boosting models can be miscalibrated in the mean, we rescale test predictions by the ratio of validation claims to validation predicted claims. The calibration factors are reported in Appendix~A.1. We also fit a Tweedie model to the pure premium and a combined actuarial neural network (CANN), which adds a two-layer network to a linear Poisson predictor \citep{wuthrich2023statistical}.
+
+Interpretability is based on two tools. SHAP values decompose a prediction into additive feature contributions \citep{lundberg2017unified}. Accumulated local effects (ALE) estimate the main effect of a feature while averaging over the other features, and are less sensitive to correlated predictors than partial dependence plots \citep{apley2020visualizing}. The full boosting model contains many correlated event-rate features, so SHAP splits credit among them. For the interpretability analysis we therefore fit a compact model with the same feature blocks as the near-miss Poisson specification: traditional factors, driving context, and the NMI. The compact model is simpler than the full model but preserves the object of interest.
+
+\subsection{Dynamic Pricing Simulation}
+
+The public data are a single policy-year cross-section. They do not contain within-year claim arrival times or within-year behaviour trajectories. A real dynamic pricing evaluation therefore requires a panel, which the public data do not provide. We use two explicitly labelled actuarial simulations to study the mechanics of updating. The simulations are not estimates of realized dynamics; they are counterfactual exercises that show how a tariff with a given credibility rule responds to noise and to a behaviour change.
+
+The scoring-window simulation varies the scoring window. For a window of $w$ days, the expected number of events of behaviour $b$ is $S_b \times (\text{miles}/1000) \times (w/365)$. We draw the window count from a Poisson distribution, divide by window mileage, and recompute the standardised components and the NMI. The window estimate is shrunk toward a prior,
+\begin{equation}
+\widehat{\text{NMI}}_w = Z_w\, \text{NMI}_w + (1-Z_w)\, \text{NMI}_{\text{prior}},
+\qquad Z_w = \frac{m_w}{m_w + k},
+\label{eq:credibility}
+\end{equation}
+where $m_w$ is window mileage and $k$ is a credibility parameter. We consider two priors: the portfolio mean (a new policy with no history) and the policy's last-year NMI (a renewal). The parameter $k$ is calibrated on a grid to maximise the Gini index of the resulting premium. The premium is $\exp(\ell_i + \beta\,\widehat{\text{NMI}}_w)$, where $\ell_i$ is the linear predictor of the Poisson model excluding the NMI term and $\beta$ is the NMI coefficient. We report the Gini index, the standard deviation of the change in log premium between two consecutive windows, and the loss ratio of the top and bottom premium quintiles.
+
+The behaviour-shock simulation introduces a behaviour change. At the start of month 7, a random 30\% of policies reduce their harsh-braking score by 30\%. The remaining 70\% are untreated. We simulate monthly event counts and monthly claims. Expected claims before the change are the fitted Poisson means; after the change they are multiplied by $\exp(\beta\,\Delta\text{NMI}_i)$, where $\Delta\text{NMI}_i$ is the change in the index implied by the braking reduction. A static tariff keeps the prior-year premium for all 12 months. A dynamic tariff updates the NMI at the end of each quarter, using the observed events in that quarter and the credibility rule in Equation~\eqref{eq:credibility}, and applies the new premium in the next quarter. We report the loss ratio in months 7--12 for treated and untreated policies, the volatility of quarterly log premiums, and the average number of quarters until the premium change reaches half of the full effect.
+
+\subsection{Causal Effects and Heterogeneity}
+
+The causal estimand is the effect of a one-standard-deviation increase in a telematics signal on the annual claim rate, conditional on observed confounders. We use the partially linear model in Equation~\eqref{eq:dml},
+\begin{equation}
+Y_i = \theta T_i + g(\boldsymbol{W}_i) + \varepsilon_i, \qquad
+T_i = m(\boldsymbol{W}_i) + \nu_i,
+\label{eq:dml}
+\end{equation}
+where $Y_i$ is the claim rate, $T_i$ is the standardised signal, $\boldsymbol{W}_i$ is a vector of controls, and $g$ and $m$ are flexible nuisance functions. The parameter $\theta$ is estimated by double/debiased machine learning with five-fold cross-fitting \citep{chernozhukov2018double}. The nuisance functions are gradient-boosted trees. The controls include traditional rating factors, driving context, and the other telematics signals. When the treatment is the composite NMI, the three components are excluded from the controls because the composite is their average. When the treatment is a binary variable such as urban location, the treatment is treated as discrete.
+
+The controls are deliberately rich. They include mileage, time-of-day and day-of-week shares, and the other behaviour scores. The estimate therefore asks whether a driver with a higher braking score has more claims than a driver with the same mileage, the same driving context, and the same acceleration and turning scores. This is a demanding comparison, and it is the relevant one for pricing: the tariff already includes the other signals.
+
+We probe robustness in several ways. We estimate the effect with progressively larger control sets, from no controls to the full set. We run a placebo test that randomly permutes the treatment and re-estimates the model; a credible estimator should produce a distribution centred at zero. We report the E-value, the minimum strength of association that an unmeasured confounder would need with both the treatment and the outcome to explain away the estimate \citep{vanderweele2017sensitivity}. We use log mileage as a positive control: mileage should raise claims, and the sign and significance of the estimate check the procedure.
+
+Heterogeneity is estimated with a causal forest \citep{wager2018estimation,athey2019generalized}. The forest estimates conditional average treatment effects (CATE) as a function of age, region, sex, credit score, log mileage, and vehicle use. We report group means of the CATE for age, region, sex, and vehicle use. The forest confidence intervals are wide in small groups; we interpret the point estimates as descriptive patterns, not as precise subgroup effects.
+
+Estimates are conditional on observed confounders and describe the synthetic benchmark; they are not structural causal parameters for the insurer's portfolio.
+
+\subsection{Fairness and Proxy Audit}
+
+The fairness audit asks whether the tariff reproduces group disparities and whether telematics signals carry protected information. We consider sex, region (rural or urban), vehicle use, age group, and credit quartile. For each group we compute the loss ratio (claims divided by premium), the relative loss ratio (the group loss ratio divided by the portfolio loss ratio), and the disparate-impact ratio (the group's share of premium divided by its share of policies). A relative loss ratio below one means the group pays more than its claims; a ratio above one means it pays less.
+
+We measure proxy predictability with out-of-fold AUC. For each protected attribute, we train a LightGBM classifier on telematics features only and evaluate it with five stratified folds. An AUC of 0.5 means the telematics features carry no information about the attribute; an AUC above 0.7 means they carry substantial information. We repeat the exercise with traditional non-protected features added.
+
+We compute two standard group-fairness metrics for the high-risk classification (the top 10\% of predicted premium): demographic parity, the difference in the share of each group classified as high risk, and equalized odds, the difference in true-positive and false-positive rates conditional on actual claim status. These metrics are descriptive and can conflict.
+
+We also estimate an unaware tariff that removes sex, region, vehicle use, and territory from every component: frequency, positive-payment probability, and severity. If the group loss ratios move toward one, the protected attributes were doing independent work. If they do not, the remaining variables carry the same information. We also decompose the log premium into traditional, context, and near-miss contributions by multiplying each coefficient by the deviation of its variable from the sample mean. The decomposition shows how much of a group's premium gap is attributable to the near-miss signal rather than to traditional factors.

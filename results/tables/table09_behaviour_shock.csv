@@ -1,0 +1,2 @@
+treated_share,brake_reduction,static_lr_treated,dynamic_lr_treated,static_lr_untreated,dynamic_lr_untreated,premium_volatility_all,premium_volatility_treated,premium_volatility_untreated,mean_detection_quarter
+0.3,0.3,0.9229699892934116,0.9696987243150009,0.9948347144987914,0.9976472730075316,0.020591004777261144,0.01661767491748223,0.012523522501965575,1.0915849929141495

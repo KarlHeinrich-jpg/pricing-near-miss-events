@@ -1,0 +1,60 @@
+\documentclass[risks,article,moreauthors,pdftex]{mdpi}
+
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\graphicspath{{../results/figures/}}
+
+%=================================================================
+% Metadata
+%=================================================================
+\Title{Pricing Near-Miss Events: Actuarial Value, Behavioural Content, and Fairness in Usage-Based Insurance}
+
+\Author{Kangcheng Mei $^{1}$ and Yile Wang $^{1,}$*}
+
+\address{$^{1}$ \quad School of Economics, Beijing Technology and Business University, Beijing, China; 2501060201@st.btbu.edu.cn (K.M.); 2401050128@st.btbu.edu.cn (Y.W.)}
+% TODO: replace the affiliation and e-mail with the submission details.
+
+\corres{Correspondence: 2401050128@st.btbu.edu.cn}
+
+\AuthorCitation{Mei, K.; Wang, Y}
+\TitleCitation{Pricing Near-Miss Events: Actuarial Value, Behavioural Content, and Fairness in Usage-Based Insurance}
+
+\firstpage{1}
+\pubvolume{14}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\hreflink{https://www.mdpi.com}
+\datepublished{12 December 2026}
+
+\abstract{Motor insurers increasingly price driving on counts of harsh events, but the actuarial value of these near-miss signals and the distributional effects of the resulting tariffs are not well understood. We construct an intensity-weighted near-miss index from binned harsh braking, acceleration, and turning in the public synthetic Canadian \texttt{catelematic13} portfolio (100,000 policies) and evaluate it as a rating factor. A Poisson model with traditional factors and driving context reaches a Gini of 0.537; adding the index raises it to 0.565 and yields an incidence-rate ratio of 1.83 per standard deviation. Gradient boosting reaches 0.75--0.77. Double/debiased machine learning estimates imply that harsh braking raises the annual claim rate by 0.011 claims per policy-year per standard deviation (+22\%), while night driving has no adjusted effect and credit score and urban location behave as non-manipulable proxies. A quarterly-updated premium corrects the loss ratio of drivers who improve braking by 30\% from 0.923 to 0.970 within one quarter, at a cost of 2.1\% premium volatility. Telematics predicts region (AUC 0.80), age (0.82), and vehicle use (0.86); removing protected attributes does not eliminate group loss-ratio gaps and widens the rural gap. Near-miss pricing is actuarially informative but not distributionally neutral.}
+
+\keyword{usage-based insurance; telematics; near-miss events; actuarial pricing; dynamic pricing; explainable machine learning; fairness; proxy discrimination}
+\JEL{G22; C14; C21}
+
+\begin{document}
+\maketitle
+
+\input{sections/01_intro}
+\input{sections/02_data}
+\input{sections/03_methods}
+\input{sections/04_results}
+\input{sections/05_discussion}
+\input{sections/06_conclusion}
+
+\authorcontributions{K.M. and Y.W. conceived the study; Y.W. implemented the analysis and wrote the manuscript; K.M. reviewed and edited the manuscript. Both authors have read and agreed to the published version of the manuscript.}
+\funding{This research received no external funding.}
+\dataavailability{The Canadian and French datasets are distributed in the \texttt{CASdatasets} R package. Replication code and generated tables are available from the author on request.}
+\conflictsofinterest{The author declares no conflict of interest.}
+
+\appendixtitles{yes}
+\appendixstart
+\input{sections/appendix}
+
+\reftitle{References}
+\externalbibliography{yes}
+\bibliography{references}
+
+\end{document}

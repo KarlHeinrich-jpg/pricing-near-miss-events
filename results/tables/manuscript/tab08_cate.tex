@@ -1,0 +1,22 @@
+\begin{table}[H]
+\centering
+\caption{Heterogeneous effects of harsh braking by driver and vehicle-use group.}
+\label{tab:cate}
+\begin{tabular}{lrl}
+\toprule
+Group & N & CATE (95\% CI) \\
+\midrule
+Age <= 25 & 3725 & 0.0200 (-0.0115, 0.0516) \\
+Age 26-50 & 44184 & 0.0165 (-0.0134, 0.0465) \\
+Age > 50 & 52091 & 0.0109 (-0.0147, 0.0365) \\
+Urban & 78141 & 0.0139 (-0.0135, 0.0412) \\
+Rural & 21859 & 0.0132 (-0.0158, 0.0423) \\
+Female & 46057 & 0.0145 (-0.0135, 0.0426) \\
+Male & 53943 & 0.0131 (-0.0144, 0.0405) \\
+Private & 46129 & 0.0103 (-0.0144, 0.0351) \\
+Commute & 49815 & 0.0166 (-0.0136, 0.0469) \\
+Commercial & 2643 & 0.0217 (-0.0122, 0.0555) \\
+\bottomrule
+\multicolumn{3}{p{\linewidth}}{\footnotesize Causal-forest estimates. Confidence intervals are forest-based and are wide in small groups.} \\
+\end{tabular}
+\end{table}

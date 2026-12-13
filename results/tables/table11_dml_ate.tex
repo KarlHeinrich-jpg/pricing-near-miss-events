@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\caption{Confounder-adjusted effects on the annual claim rate.}
+\label{tab:dml_ate}
+\begin{tabular}{lrrrrr}
+\toprule
+treatment & theta_per_sd & ci & p & rr_per_sd & evalue \\
+\midrule
+nmi_brake & 0.011 & [0.0087, 0.0126] & <0.001 & 1.216 & 1.728 \\
+nmi_accel & 0.005 & [0.0027, 0.0065] & <0.001 & 1.093 & 1.412 \\
+nmi_turn & 0.006 & [0.0043, 0.0073] & <0.001 & 1.118 & 1.480 \\
+nmi & 0.021 & [0.0191, 0.0232] & <0.001 & 1.428 & 2.210 \\
+night_share & 0.064 & [-0.0459, 0.1738] & 0.254 & 2.296 & 4.020 \\
+log_miles & 0.034 & [0.0321, 0.0355] & <0.001 & 1.685 & 2.760 \\
+credit_z & -0.013 & [-0.0146, -0.0112] & <0.001 & 0.738 & 2.047 \\
+urban & 0.006 & [0.0021, 0.0100] & 0.002 & 1.123 & 1.494 \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize Double/debiased machine learning, 5-fold cross-fitting. Effects are per one standard deviation of the treatment.} \\
+\end{tabular}
+\end{table}

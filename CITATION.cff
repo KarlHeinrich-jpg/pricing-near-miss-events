@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the manuscript."
+title: "Pricing Near-Miss Events: Actuarial Value, Behavioural Content, and Fairness in Usage-Based Insurance"
+authors:
+  - family-names: Mei
+    given-names: Kangcheng
+  - family-names: Wang
+    given-names: Yile
+year: 2026
+journal: Risks
+type: article
+repository-code: "https://github.com/KarlHeinrich-jpg/pricing-near-miss-events"

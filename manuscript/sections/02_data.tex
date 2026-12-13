@@ -1,0 +1,25 @@
+\section{Data}
+\label{sec:data}
+
+\subsection{Canadian Telematics Portfolio}
+
+The primary data are the public \texttt{catelematic13} dataset distributed in the \texttt{CASdatasets} R package. The dataset was generated from a UBI program launched in 2013 by the Co-operators General Insurance Company, a Canadian insurer, and covers policies observed between 2013 and 2016 \citep{so2021synthetic}. The public file contains 100,000 policies and 52 variables. It is a synthetic portfolio: the feature distribution was generated with an extended SMOTE algorithm, claim counts were simulated with feedforward neural networks, and claim amounts were simulated with a second network \citep{so2021synthetic}. We therefore treat the Canadian estimates as a reproducible benchmark and use a separate real dataset to check the direction of the behaviour--claim association.
+
+The variables fall into four groups. Traditional rating factors include insured age, sex, vehicle age, marital status, vehicle use (private, commute, commercial, farmer), credit score, region (rural or urban), territory, and years without claims. Exposure variables include policy duration, declared annual mileage, telematics-measured total mileage, the annualised percentage of time on the road, and the average number of days used per week. Driving-context variables include the shares of driving on each day of the week, during the 2 a.m., 3 a.m., and 4 a.m. hours, on weekdays and weekends, and during morning and afternoon rush hours. Behaviour variables are the counts of harsh acceleration and harsh braking at intensities of 6, 8, 9, 11, 12, and 14 mph/s, and of left and right turns at intensities of 8, 9, 10, 11, and 12, all per 1,000 miles. The outcome variables are the number of claims and the aggregate claim amount during the observation period.
+
+Three cleaning decisions matter. Vehicle age contains negative codes for new vehicles, which we set to zero and cap at 40 years. The turn-intensity columns contain a small number of impossible values, with some policies showing more than 100,000 turns per 1,000 miles; we winsorise each turn column at its 99.5th percentile, estimated on the training sample. A further issue is that 408 of the 4,272 policies with at least one claim have a zero aggregate claim amount. These are zero-dollar claims, not missing data; we keep them in the frequency model and exclude them from the severity model, which is estimated on positive paid amounts. There are no missing values and no duplicate rows.
+
+Exposure is measured in policy-years, $E_i = \text{Duration}_i/365.25$, and enters the frequency models as a log offset. Telematics-measured mileage enters as a covariate, not as the offset, so that the coefficient on mileage can be estimated separately from the effect of time at risk. In a robustness check we replace the time offset with a mileage offset and obtain the same substantive conclusions (Appendix~A.1).
+
+\subsection{Real-Data Validation Portfolio}
+
+The external validation data are the \texttt{fretelematic} dataset in the same package. It contains 1,177 French motor third-party liability policies observed in 2013 \citep{so2021synthetic}. Each policy has a binary claim indicator, total distance, total driving time, night driving time, an overall driving score, and component scores for acceleration, braking, and cornering. The claim rate is 13.4\%. The dataset is small and the scores are aggregated, so it cannot support the full near-miss construction; we use it as a directional check on the behaviour--claim association in real data.
+
+\subsection{Descriptive Statistics}
+
+Table~\ref{tab:descriptives} reports descriptive statistics. The portfolio is 53.9\% male, 69.9\% married, and 78.1\% urban; 49.8\% of policies are for commuting, 46.1\% for private use, 2.6\% for commercial use, and 1.4\% for farm use. The average policy is observed for 0.86 policy-years and drives 4,834 miles. The median is 3,468 miles, so the mileage distribution is right-skewed. The average near-miss index is zero by construction; its standard deviation is 0.80 and its 99th percentile is 1.64.
+
+Table~\ref{tab:claim_dist} reports the claim-count distribution. 95.73\% of policies have no claim, 4.06\% have one, 0.20\% have two, and 0.011\% have three. The mean is 0.0449 claims per policy-year. The sparsity is typical of motor insurance and rules out accuracy as a useful metric; we evaluate models with Poisson deviance, the Gini index, lift, and calibration.
+
+\input{../results/tables/manuscript/tab01_descriptives}
+\input{../results/tables/manuscript/tab02_claims}
