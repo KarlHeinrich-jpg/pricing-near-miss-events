@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite the manuscript."
-title: "Pricing Near-Miss Events: Actuarial Value, Behavioural Content, and Fairness in Usage-Based Insurance"
+title: "Near-Miss Telematics in Usage-Based Insurance: Risk Prediction, Pricing, and Fairness"
 authors:
   - family-names: Mei
     given-names: Kangcheng

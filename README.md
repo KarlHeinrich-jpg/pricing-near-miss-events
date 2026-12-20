@@ -1,6 +1,6 @@
-# Pricing Near-Miss Events: Actuarial Value, Behavioural Content, and Fairness in UBI
+# Near-Miss Telematics in Usage-Based Insurance: Risk Prediction, Pricing, and Fairness
 
-Replication package for the manuscript *"Pricing Near-Miss Events: Actuarial Value, Behavioural Content, and Fairness in Usage-Based Insurance"* (target journal: *Risks*, MDPI).
+Replication package for the manuscript *"Near-Miss Telematics in Usage-Based Insurance: Risk Prediction, Pricing, and Fairness"* (target journal: *Risks*, MDPI).
 
 ## What the project does
 
@@ -114,7 +114,7 @@ If you use this code or these results, please cite the manuscript:
 
 ```bibtex
 @article{mei2026pricing,
-  title   = {Pricing Near-Miss Events: Actuarial Value, Behavioural Content, and Fairness in Usage-Based Insurance},
+  title   = {Near-Miss Telematics in Usage-Based Insurance: Risk Prediction, Pricing, and Fairness},
   author  = {Mei, Kangcheng and Wang, Yile},
   journal = {Risks},
   year    = {2026},
