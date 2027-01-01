@@ -46,11 +46,11 @@
 - **Visibility:** public
 - **Account:** `KarlHeinrich-jpg` (Yile Wang)
 - **Default branch:** `main`
-- **Latest commit:** `ebbf8ac` — *Add theory, credibility calibration, spline DML, and re-estimation checks*
+- **Latest commit:** `1878490` — *Add study framework figure and graphical abstract*
 - **Release:** https://github.com/KarlHeinrich-jpg/pricing-near-miss-events/releases/tag/v1.0
   - Release ID: `480224775`
-  - Assets: cover letter PDF, manuscript PDF, manuscript source ZIP, replication ZIP, full submission ZIP
-  - All five assets were updated to the 32-page revision.
+  - Assets: cover letter PDF, manuscript PDF, graphical abstract PDF/PNG, manuscript source ZIP, replication ZIP, full submission ZIP
+  - All five original assets were replaced and the graphical abstract PDF/PNG added on 1 January 2027.
 
 The repository contains the root source/data/results; **`submission/` is gitignored** and its ZIPs are only in the release assets and local folder. Do not commit `submission/`.
 
@@ -189,7 +189,7 @@ cp Risks_submission_Mei_Wang/cover_letter/cover_letter.pdf Risks_cover_letter_Me
 
 ### Git / GitHub
 
-- Current branch `main`, clean working tree at commit `ebbf8ac`.
+- Current branch `main`; latest pushed commit `1878490` (working tree then clean; `HANDOFF.md` is local/untracked).
 - Push can be flaky; use HTTP/1.1 and retry:
 
 ```bash
