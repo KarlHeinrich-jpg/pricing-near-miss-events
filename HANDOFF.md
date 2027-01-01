@@ -25,8 +25,8 @@
 - `manuscript/main.tex` — LaTeX source
 - `manuscript/sections/` — section files
 - `manuscript/references.bib` — includes Bühlmann (1967), Bühlmann & Straub (1970)
-- `results/figures/fig00_framework.{pdf,png}` — new study design / analytical workflow figure (Figure 1)
-- `results/figures/fig00_graphical_abstract.{pdf,png}` — MDPI graphical abstract (separate submission asset; no heading inside image)
+- `results/figures/fig00_framework.{pdf,png}` — black-and-white vertical study flowchart (Figure 1, research-flowchart kit / boxflow engine)
+- `results/figures/fig00_graphical_abstract.{pdf,png}` — black-and-white vertical graphical abstract (separate submission asset; no heading inside image)
 - `cover_letter/cover_letter.pdf` — 1-page cover letter
 - `cover_letter/cover_letter.tex`
 
@@ -34,7 +34,7 @@
 
 - `Risks_manuscript_Mei_Wang.pdf`
 - `Risks_cover_letter_Mei_Wang.pdf`
-- `Risks_graphical_abstract_Mei_Wang.pdf` / `.png` (MDPI graphical abstract, 2912 × 1612 px at 400 dpi)
+- `Risks_graphical_abstract_Mei_Wang.pdf` / `.png` (MDPI graphical abstract, 2204 × 2265 px at 400 dpi; black-and-white vertical flowchart)
 - `Risks_manuscript_source_Mei_Wang.zip` (~3.9 MB, LaTeX source + figures + tables + compiled PDF)
 - `Risks_replication_Mei_Wang.zip` (~52 MB, code + data + results)
 - `Risks_submission_Mei_Wang.zip` (~53 MB, full package)
