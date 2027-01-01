@@ -1,0 +1,27 @@
+1 January 2027
+
+Editor-in-Chief
+Risks (MDPI)
+Basel, Switzerland
+
+Re: Submission of "Near-Miss Telematics in Usage-Based Insurance: Risk Prediction, Pricing, and Fairness"
+
+Dear Editor-in-Chief,
+
+We are pleased to submit our manuscript for consideration as an Article in Risks. The manuscript is co-authored by Kangcheng Mei and Yile Wang, both at the School of Economics, Beijing Technology and Business University; Yile Wang is the corresponding author.
+
+Why the manuscript fits the scope of Risks. Risks publishes research on insurance risk, actuarial pricing, risk classification, and model governance. Our paper is written for that audience. It treats near-miss telematics as a rating factor and asks three actuarial questions: whether the signal improves risk classification, whether it supports a defensible price, and how it distributes costs across policyholders. The analysis uses frequency-severity models, the Gini index and lift, two-part pure premiums, loss ratios, premium volatility, and a dynamic pricing simulation. The fairness audit connects the pricing results to the actuarial standards on communications and modeling (ASOP 41 and 56) and to the debate on discrimination-free insurance pricing. The topic is timely for Risks readers: usage-based insurance is expanding, telematics data are becoming a standard rating input, and insurers and regulators need evidence on both the actuarial value and the distributional effects of these tariffs.
+
+What the paper finds. The manuscript builds an intensity-weighted near-miss index from binned harsh braking, acceleration, and turning in the public synthetic Canadian catelematic13 portfolio (100,000 policies). The Gini rises from 0.346 for traditional factors to 0.537 with driving context and 0.565 with the index; gradient boosting reaches 0.75-0.77 after validation-sample recalibration. Conditional on observed confounders, harsh braking is associated with a 22% higher annual claim rate per standard deviation, while night driving is imprecisely estimated and credit score and urban location behave as non-manipulable proxies. A quarterly-updated premium corrects the loss ratio of drivers who improve braking by 30% from 0.923 to 0.970 within one quarter, at a cost of 2.1% premium volatility. Telematics predicts region, age, and vehicle use with AUCs of 0.80-0.86, and removing protected attributes from every tariff component does not close group loss-ratio gaps; it widens the rural gap. A fixed-model reweighting that raises the near-miss weight from 0.605 to 0.975 reduces the maximum protected-group loss-ratio gap from 0.357 to 0.197 at a Gini cost of 0.004; re-estimating the remaining coefficients with the higher weight returns the gap to 0.360, so fairness is not a one-dimensional reweighting. A small real French telematics portfolio provides a directional external check.
+
+The paper contributes a transparent near-miss construction that does not require trip-level GPS traces, a separation of predictive from confounder-adjusted content, a fairness audit that links actuarial value to distributional effects, a fairness-constrained pricing frontier that quantifies the accuracy cost of closing group loss-ratio gaps, and a re-estimation check that delimits the policy interpretation of that frontier. A complete replication package accompanies the manuscript: all code, the public raw data, the processed analysis files, the figures, and the tables.
+
+Declarations. The manuscript is original, has not been published previously, and is not under consideration by another journal. Both authors have read and approved the submitted version and agree to its submission to Risks. The authors declare no conflict of interest. The data are public and distributed in the CASdatasets R package; the replication code and generated results are included with the submission.
+
+We would be grateful if you would consider the manuscript for publication in Risks.
+
+Sincerely,
+
+Kangcheng Mei (first author)    2501060201@st.btbu.edu.cn
+Yile Wang (corresponding author)  2401050128@st.btbu.edu.cn
+School of Economics, Beijing Technology and Business University, Beijing, China

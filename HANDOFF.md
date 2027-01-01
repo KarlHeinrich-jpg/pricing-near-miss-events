@@ -13,7 +13,7 @@
 - **Emails:** Kangcheng Mei `2501060201@st.btbu.edu.cn`; Yile Wang `2401050128@st.btbu.edu.cn`
 - **Target journal:** *Risks* (MDPI), Article
 - **Selected Research Topic / Special Issue in the submission form:** *Advances in Risk Management, Insurance and Actuarial Science*
-- **Manuscript metadata currently:** 33 pages, `pubyear=2027`, `pubvolume=15`, published date 1 January 2027
+- **Manuscript metadata currently:** 35 pages, `pubyear=2027`, `pubvolume=15`, published date 1 January 2027
 - **JEL Classification:** removed (do not add back)
 - **GenAI disclosure:** the user explicitly said **not** to add a GenAI statement / not to change that form item; do not touch it unless asked again.
 
@@ -24,6 +24,7 @@
 - `manuscript/main.pdf` — 33-page compiled PDF (includes new Figure 1 study-framework flowchart)
 - `manuscript/main.tex` — LaTeX source
 - `manuscript/sections/` — section files
+- `manuscript/Definitions/` — latest MDPI template files (mdpi.cls v7.0a, mdpi_chicago.bst, journalnames.tex, logos)
 - `manuscript/references.bib` — includes Bühlmann (1967), Bühlmann & Straub (1970)
 - `results/figures/fig00_framework.{pdf,png}` — black-and-white vertical study flowchart (Figure 1, research-flowchart kit / boxflow engine)
 - `results/figures/fig00_graphical_abstract.{pdf,png}` — black-and-white vertical graphical abstract (separate submission asset; no heading inside image)
@@ -33,9 +34,9 @@
 ### `submission/` folder (local, gitignored)
 
 - `Risks_manuscript_Mei_Wang.pdf`
-- `Risks_cover_letter_Mei_Wang.pdf`
+- `Risks_cover_letter_Mei_Wang.pdf` / `Risks_cover_letter_Mei_Wang.txt`
 - `Risks_graphical_abstract_Mei_Wang.pdf` / `.png` (MDPI graphical abstract, 2204 × 2265 px at 400 dpi; black-and-white vertical flowchart)
-- `Risks_manuscript_source_Mei_Wang.zip` (~3.9 MB, LaTeX source + figures + tables + compiled PDF)
+- `Risks_manuscript_source_Mei_Wang.zip` (~4.6 MB, MDPI SuSy-ready LaTeX source: flat root with `main.tex`, `Definitions/` (latest template), `sections/`, `figures/`, `tables/`, `references.bib`, `main.bbl`, compiled `main.pdf`)
 - `Risks_replication_Mei_Wang.zip` (~52 MB, code + data + results)
 - `Risks_submission_Mei_Wang.zip` (~53 MB, full package)
 - Staging folders: `Risks_submission_Mei_Wang/`, `manuscript_stage/`, `replication_stage/`, `cover_letter/`

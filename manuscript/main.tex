@@ -1,9 +1,5 @@
-\documentclass[risks,article,moreauthors,pdftex]{mdpi}
+\documentclass[risks,article,submit,moreauthors]{Definitions/mdpi}
 
-\usepackage{float}
-\usepackage{booktabs}
-\usepackage{amsmath}
-\usepackage{graphicx}
 \graphicspath{{../results/figures/}}
 
 %=================================================================
@@ -11,30 +7,31 @@
 %=================================================================
 \Title{Near-Miss Telematics in Usage-Based Insurance: Risk Prediction, Pricing, and Fairness}
 
-\Author{Kangcheng Mei $^{1}$ and Yile Wang $^{1,}$*}
+\Author{Kangcheng Mei \authormark{1} and Yile Wang \authormark{1,*}}
 
-\address{$^{1}$ \quad School of Economics, Beijing Technology and Business University, Beijing, China; 2501060201@st.btbu.edu.cn (K.M.); 2401050128@st.btbu.edu.cn (Y.W.)}
-% TODO: replace the affiliation and e-mail with the submission details.
+\AuthorNames{Kangcheng Mei and Yile Wang}
+
+\address{%
+\affiliation{1}{School of Economics, Beijing Technology and Business University, Beijing, China; 2501060201@st.btbu.edu.cn (K.M.); 2401050128@st.btbu.edu.cn (Y.W.)}}
 
 \corres{Correspondence: 2401050128@st.btbu.edu.cn}
 
-\AuthorCitation{Mei, K.; Wang, Y}
-\TitleCitation{Near-Miss Telematics in Usage-Based Insurance: Risk Prediction, Pricing, and Fairness}
-
 \firstpage{1}
+\MSidnumber{0}
 \pubvolume{15}
-\issuenum{1}
 \articlenumber{0}
 \pubyear{2027}
-\hreflink{https://www.mdpi.com}
-\datepublished{1 January 2027}
+\copyrightyear{2027}
+\datereceived{}
+\datedecision{ }
+\dateaccepted{}
+\datepublished{}
 
 \abstract{Motor insurers increasingly price driving on counts of harsh events, but the actuarial value of these near-miss signals and the distributional effects of the resulting tariffs are not well understood. We construct an intensity-weighted near-miss index from binned harsh braking, acceleration, and turning in the public synthetic Canadian \texttt{catelematic13} portfolio (100,000 policies) and evaluate it as a rating factor. The Gini rises from 0.346 for traditional factors to 0.537 with driving context and 0.565 with the near-miss index (IRR 1.83 per SD); gradient boosting reaches 0.75--0.77 after validation-sample recalibration. Conditional on observed confounders, harsh braking is associated with a 22\% higher annual claim rate per SD, while night driving is imprecisely estimated and credit score and urban location act as non-manipulable proxies. A quarterly-updated premium corrects the loss ratio of drivers who improve braking by 30\% from 0.923 to 0.970 within one quarter, at a cost of 2.1\% premium volatility. Telematics predicts region, age, and vehicle use (AUC 0.80--0.86); removing protected attributes does not close group loss-ratio gaps. A fixed-model reweighting that raises the near-miss weight from 0.605 to 0.975 reduces the maximum protected-group gap from 0.357 to 0.197 at a Gini cost of 0.004; re-estimating the remaining coefficients with the higher weight returns the gap to 0.360 and lowers the Gini to 0.627. Fairness is not a one-dimensional reweighting.}
 
 \keyword{usage-based insurance; telematics; near-miss events; actuarial pricing; dynamic pricing; explainable machine learning; fairness; proxy discrimination}
 
 \begin{document}
-\maketitle
 
 \input{sections/01_intro}
 \input{sections/02_data}
@@ -56,4 +53,5 @@
 \externalbibliography{yes}
 \bibliography{references}
 
+\PublishersNote{}
 \end{document}
