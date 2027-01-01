@@ -157,7 +157,7 @@ Key scripts:
 - `12_spline_dml.py`: piecewise-linear DML → `table28`, `spline_dml_summary.txt`
 - `13_frontier_reestimate.py`: re-estimation check → `table29`
 - `14_credibility.py`: BS k table → `table30`
-- `15_abstract_figures.py`: study framework (Figure 1, `fig00_framework`) and graphical abstract (`fig00_graphical_abstract`), with the displayed numbers asserted against archived result tables
+- `15_abstract_figures.py`: black-and-white vertical study flowchart (Figure 1, `fig00_framework`) and vertical graphical abstract (`fig00_graphical_abstract`), built with the vendored research-flowchart `boxflow` layout engine (`code/boxflow.py`); Times New Roman embedded, vector PDF + PNG
 
 ## 5. Compile / rebuild / push commands
 

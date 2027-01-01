@@ -66,7 +66,7 @@ Run the scripts from the project root in this order:
 | `code/12_spline_dml.py` | Piecewise-linear DML robustness check | `table28` |
 | `code/13_frontier_reestimate.py` | Re-estimation check for the frontier | `table29` |
 | `code/14_credibility.py` | Bühlmann–Straub calibration of k | `table30` |
-| `code/15_abstract_figures.py` | Study framework (Figure 1) and graphical abstract | `results/figures/fig00_framework.*`, `fig00_graphical_abstract.*` |
+| `code/15_abstract_figures.py` | Black-and-white vertical study flowchart (Figure 1) and graphical abstract (uses vendored `code/boxflow.py`) | `results/figures/fig00_framework.*`, `fig00_graphical_abstract.*` |
 
 Example:
 
