@@ -36,7 +36,7 @@
 - `Risks_manuscript_Mei_Wang.pdf`
 - `Risks_cover_letter_Mei_Wang.pdf` / `Risks_cover_letter_Mei_Wang.txt`
 - `Risks_graphical_abstract_Mei_Wang.pdf` / `.png` (MDPI graphical abstract, 2204 × 2265 px at 400 dpi; black-and-white vertical flowchart)
-- `Risks_manuscript_source_Mei_Wang.zip` (~4.6 MB, MDPI SuSy-ready LaTeX source: flat root with `main.tex`, `Definitions/` (latest template), `sections/`, `figures/`, `tables/`, `references.bib`, `main.bbl`, compiled `main.pdf`)
+- `Risks_manuscript_source_Mei_Wang.zip` (~4.6 MB, MDPI SuSy-ready LaTeX source: flat root with `template.tex` (official template main-file name), `Definitions/` (mdpi.cls v7.0a, 2026-12-15), `sections/`, `figures/`, `tables/`, `references.bib`, `template.bbl`, compiled `template.pdf`)
 - `Risks_replication_Mei_Wang.zip` (~52 MB, code + data + results)
 - `Risks_submission_Mei_Wang.zip` (~53 MB, full package)
 - Staging folders: `Risks_submission_Mei_Wang/`, `manuscript_stage/`, `replication_stage/`, `cover_letter/`
@@ -227,6 +227,7 @@ GIT_TERMINAL_PROMPT=0 git -c http.version=HTTP/1.1 push origin main
 - **Data Availability Statement in the form:** manuscript statement now says:
   > The data and code that support the findings of this study are openly available in the GitHub repository “pricing-near-miss-events” at https://github.com/KarlHeinrich-jpg/pricing-near-miss-events (accessed on 13 December 2026). The repository contains Python 3.9 code and LaTeX source and is archived as release v1.0. The raw data are distributed in the CASdatasets R package.
   Update the form if it still has the older template.
+- **SuSy metadata fields:** `submission/Risks_susy_metadata.txt` contains the title, authors, affiliation, abstract and keywords to paste into SuSy Steps 1–2 if automatic recognition leaves the fields blank. The source zip uses the official `template.tex` root filename and latest `Definitions/mdpi.cls` (v7.0a, 2026-12-15); the compiled PDF also carries title/author/abstract/keywords in its metadata.
 - **MDPI graphical abstract:** upload `submission/Risks_graphical_abstract_Mei_Wang.png` (and `.pdf`) as a separate file; MDPI requires at least 560 × 1100 px (h × w) and no "Graphical Abstract" heading inside the image. The file is not embedded in `main.pdf`, in line with MDPI formatting.
 - **Figure numbering after the new Figure 1:** framework = Figure 1, near-miss = Figure 2, SHAP = 3, ALE = 4, dynamic = 5, causal = 6, fairness = 7, frontier = 8; appendix French figure = Figure A1. Hard-coded `Figure~3` references were replaced by `\ref{fig:ale}` and the Table 12 note now uses `\ref{fig:fairness_frontier}`.
 - **Optional future work:** group-aware tariff (explicit group-specific multipliers), structural model of contract choice/dynamic pricing, Zenodo DOI for release v1.0, compress appendix if journal length becomes an issue.
