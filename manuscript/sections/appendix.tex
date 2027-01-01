@@ -75,7 +75,7 @@ The French evidence is directional: it supports the sign of the overall driving-
 \subsection*{A.9. Piecewise-Linear DML}
 \label{app:spline}
 
-Table~\ref{tab:spline_dml} reports a piecewise-linear DML estimate with knots at the 25th and 75th percentiles of the harsh-braking score. The average marginal effect is 0.0115 (95\% CI 0.0094--0.0136), close to the linear DML estimate of 0.0107. A Wald test rejects the linear specification ($p<0.001$): the fitted slope is 0.002 below the first knot, 0.008 between the knots, and 0.023 above the second, consistent with the convex ALE in Figure~3. The linear estimand should therefore be read as a weighted average of marginal effects, not as a constant point effect. The weights are proportional to the conditional variance of the treatment given the controls, as in the linear projection of a nonlinear response onto a treatment \citep{chernozhukov2018double}.
+Table~\ref{tab:spline_dml} reports a piecewise-linear DML estimate with knots at the 25th and 75th percentiles of the harsh-braking score. The average marginal effect is 0.0115 (95\% CI 0.0094--0.0136), close to the linear DML estimate of 0.0107. A Wald test rejects the linear specification ($p<0.001$): the fitted slope is 0.002 below the first knot, 0.008 between the knots, and 0.023 above the second, consistent with the convex ALE in Figure~\ref{fig:ale}. The linear estimand should therefore be read as a weighted average of marginal effects, not as a constant point effect. The weights are proportional to the conditional variance of the treatment given the controls, as in the linear projection of a nonlinear response onto a treatment \citep{chernozhukov2018double}.
 
 \input{../results/tables/manuscript/tabA9_spline}
 

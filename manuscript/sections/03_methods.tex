@@ -1,6 +1,15 @@
 \section{Materials and Methods}
 \label{sec:methods}
 
+Figure~\ref{fig:framework} summarizes the study design. The primary data are the synthetic Canadian \texttt{catelematic13} portfolio, split 70/15/15 into training, validation, and test samples, and the French \texttt{fretelematic} portfolio is used only as an external directional check (Appendix~A.8). Binned harsh-event counts are aggregated into the intensity-weighted near-miss index (NMI), which then enters four parallel analyses: frequency and machine-learning prediction (Sections~4.1--4.2), the quarterly dynamic-pricing simulation (Section~4.3), confounder-adjusted double/debiased machine learning and causal-forest estimation (Section~4.4), and the fairness audit and constrained pricing frontier (Sections~4.5--4.6). The subsections below describe each component in turn.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig00_framework.pdf}
+\caption{Study design and analytical workflow. The primary data are the synthetic Canadian \texttt{catelematic13} portfolio (100,000 policies), split 70/15/15 into training, validation, and test samples; the French \texttt{fretelematic} portfolio ($n=1{,}177$) is an external directional check only. The near-miss index (NMI) aggregates binned harsh-event counts per 1,000 miles with intensity weights $k/k_0$, standardises the log-rate scores $Z_b$ on the training sample, and averages the three component z-scores. Four parallel analyses use the same signal: frequency and machine-learning prediction with SHAP and ALE (Sections 4.1--4.2), the quarterly dynamic-pricing simulation (Section 4.3), confounder-adjusted DML and causal-forest estimation (Section 4.4), and the fairness audit and constrained pricing frontier (Sections 4.5--4.6). Numbers shown in the figure are test-sample results and match the cited tables; the fairness gap reduction is a fixed-model result and the re-estimation check returns the gap to 0.360.}
+\label{fig:framework}
+\end{figure}
+
 \subsection{Near-Miss Index}
 
 The telematics file reports counts of harsh events in intensity bins rather than a single score. We aggregate the bins into an intensity-weighted event rate. For behaviour $b \in \{\text{acceleration}, \text{braking}, \text{turning}\}$ and intensity bin $k$, let $N_{b,k}$ be the number of events per 1,000 miles. The weighted score is
@@ -77,7 +86,7 @@ where $Y_i$ is the claim rate, $T_i$ is the standardised signal, $\boldsymbol{W}
 
 The controls are deliberately rich. They include mileage, time-of-day and day-of-week shares, and the other behaviour scores. The estimate therefore asks whether a driver with a higher braking score has more claims than a driver with the same mileage, the same driving context, and the same acceleration and turning scores. This is a demanding comparison, and it is the relevant one for pricing: the tariff already includes the other signals.
 
-The partially linear model imposes a linear effect of $T$. If the true conditional association is nonlinear, the linear DML estimator converges to a weighted average of marginal effects, with weights proportional to the conditional variance of $T$ given $\boldsymbol{W}$; it is not a constant point effect. The ALE curve in Figure~3 and the piecewise-linear DML in Appendix~A.9 show that the association is steeper at high NMI values. We therefore report the linear estimate as an average effect and the spline estimate as a shape check.
+The partially linear model imposes a linear effect of $T$. If the true conditional association is nonlinear, the linear DML estimator converges to a weighted average of marginal effects, with weights proportional to the conditional variance of $T$ given $\boldsymbol{W}$; it is not a constant point effect. The ALE curve in Figure~\ref{fig:ale} and the piecewise-linear DML in Appendix~A.9 show that the association is steeper at high NMI values. We therefore report the linear estimate as an average effect and the spline estimate as a shape check.
 
 We probe robustness in several ways. We estimate the effect with progressively larger control sets, from no controls to the full set. We run a placebo test that randomly permutes the treatment and re-estimates the model; a credible estimator should produce a distribution centred at zero. We report the E-value, the minimum strength of association that an unmeasured confounder would need with both the treatment and the outcome to explain away the estimate \citep{vanderweele2017sensitivity}. We use log mileage as a positive control: mileage should raise claims, and the sign and significance of the estimate check the procedure.
 

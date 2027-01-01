@@ -59,13 +59,14 @@ Run the scripts from the project root in this order:
 | `code/05_causal.py` | DML ATEs, causal forest, placebo, E-values | `table11–14`, `cate_brake.csv` |
 | `code/06_fairness.py` | Proxy AUC, loss ratios, unawareness, decomposition | `table15–20` |
 | `code/07_external.py` | French real-data validation | `table21–23` |
-| `code/08_figures.py` | All manuscript figures (PDF + PNG) | `results/figures/fig01–07` |
+| `code/08_figures.py` | Main manuscript figures (PDF + PNG) | `results/figures/fig01–08` |
 | `code/09_tables.py` | Compact LaTeX tables | `results/tables/manuscript/*.tex` |
 | `code/10_robust.py` | Alternative NMI constructions and exposure offsets | `tableA5–A6` |
 | `code/11_fairness_pricing.py` | Fairness-constrained pricing grid and Pareto frontier | `table24–27`, `fig08` |
 | `code/12_spline_dml.py` | Piecewise-linear DML robustness check | `table28` |
 | `code/13_frontier_reestimate.py` | Re-estimation check for the frontier | `table29` |
 | `code/14_credibility.py` | Bühlmann–Straub calibration of k | `table30` |
+| `code/15_abstract_figures.py` | Study framework (Figure 1) and graphical abstract | `results/figures/fig00_framework.*`, `fig00_graphical_abstract.*` |
 
 Example:
 
@@ -87,6 +88,7 @@ python code/11_fairness_pricing.py
 python code/12_spline_dml.py
 python code/13_frontier_reestimate.py
 python code/14_credibility.py
+python code/15_abstract_figures.py
 ```
 
 The random seed is `20240613`. Monte Carlo simulations use 150–200 replications; the DML placebo uses 12 permutations. Runtime is roughly 20–40 minutes on a laptop, dominated by the boosting and DML steps.
@@ -111,10 +113,10 @@ The random seed is `20240613`. Monte Carlo simulations use 150–200 replication
 ## File map
 
 ```
-code/                 analysis scripts (01–11, 03b, 03c)
+code/                 analysis scripts (01–15, 03b, 03c)
 data/raw/             catelematic13.rda, fretelematic.rda, documentation
 data/processed/       model_data.parquet, predictions, SHAP arrays
-results/figures/      fig01–fig07 (PDF + PNG)
+results/figures/      fig00–fig08 (PDF + PNG), including framework and graphical abstract
 results/tables/       raw result tables and manuscript LaTeX tables
 manuscript/           main.tex, sections, references.bib, MDPI class files, compiled PDF
 cover_letter/         cover letter (PDF + LaTeX source)

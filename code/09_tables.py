@@ -309,7 +309,7 @@ def main():
     write(front, "tab12_fairness_frontier",
           "Fairness-constrained pricing frontier.",
           "tab:fairness_frontier",
-          notes="Gini is computed against claim amounts. Gaps are maximum absolute deviations of relative group loss ratios from one across sex, region, vehicle use, and age group. Credit quartile is reported separately as a non-protected proxy. The constrained tariff at tolerance 0.20 is used in Figure 8.",
+          notes="Gini is computed against claim amounts. Gaps are maximum absolute deviations of relative group loss ratios from one across sex, region, vehicle use, and age group. Credit quartile is reported separately as a non-protected proxy. The constrained tariff at tolerance 0.20 is used in Figure~\ref{fig:fairness_frontier}.",
           col_spec="lrrrrrrr")
 
     fg = pd.read_csv(TABLES / "table27_fairness_groups_compare.csv")
