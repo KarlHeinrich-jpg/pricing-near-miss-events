@@ -36,7 +36,7 @@
 - `Risks_manuscript_Mei_Wang.pdf`
 - `Risks_cover_letter_Mei_Wang.pdf` / `Risks_cover_letter_Mei_Wang.txt`
 - `Risks_graphical_abstract_Mei_Wang.pdf` / `.png` (MDPI graphical abstract, 2204 × 2265 px at 400 dpi; black-and-white vertical flowchart)
-- `Risks_manuscript_source_Mei_Wang.zip` (~4.6 MB, MDPI SuSy-ready LaTeX source: flat root with `template.tex` (official template main-file name), `Definitions/` (mdpi.cls v7.0a, 2026-12-15), `sections/`, `figures/`, `tables/`, `references.bib`, `template.bbl`, compiled `template.pdf`)
+- `Risks_manuscript_source_Mei_Wang.zip` (~4.6 MB, MDPI SuSy-ready LaTeX source: single flattened `template.tex` (official template main-file name, all sections and tables inlined, first entry in the zip), `Definitions/` (mdpi.cls v7.0a, 2026-12-15), `figures/`, `references.bib`, `template.bbl`, compiled `template.pdf`)
 - `Risks_replication_Mei_Wang.zip` (~52 MB, code + data + results)
 - `Risks_submission_Mei_Wang.zip` (~53 MB, full package)
 - Staging folders: `Risks_submission_Mei_Wang/`, `manuscript_stage/`, `replication_stage/`, `cover_letter/`
