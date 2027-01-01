@@ -282,6 +282,48 @@ def main():
           notes="The near-miss incidence-rate ratio and test-sample fit under a policy-year offset and a mileage offset.",
           col_spec="lrrr")
 
+
+    front = pd.read_csv(TABLES / "table26_fairness_selected.csv")
+    front = front[front.label.isin(["Baseline", "delta=0.300", "delta=0.250",
+                                    "delta=0.200", "delta=0.193"])].copy()
+    front["Scenario"] = front.label.map({
+        "Baseline": "Baseline",
+        "delta=0.300": "Tolerance 0.30",
+        "delta=0.250": "Tolerance 0.25",
+        "delta=0.200": "Tolerance 0.20",
+        "delta=0.193": "Minimum gap",
+    })
+    front["theta_s"] = front.theta.map(lambda v: f"{v:.3f}")
+    front["phi_s"] = front.phi.map(lambda v: f"{v:.1f}")
+    front["gini_s"] = front.gini_amt.map(lambda v: f"{v:.4f}")
+    front["maxgap_s"] = front.max_gap_prot.map(lambda v: f"{v:.3f}")
+    front["car_s"] = front.gap_car_use.map(lambda v: f"{v:.3f}")
+    front["age_s"] = front.gap_age_group.map(lambda v: f"{v:.3f}")
+    front["credit_s"] = front.gap_credit_quartile.map(lambda v: f"{v:.3f}")
+    front = front[["Scenario", "theta_s", "phi_s", "gini_s", "maxgap_s",
+                   "car_s", "age_s", "credit_s"]]
+    front.columns = ["Scenario", "$\\theta$", "$\\phi$", "Gini",
+                     "Max gap", "Car use", "Age", "Credit"]
+    write(front, "tab12_fairness_frontier",
+          "Fairness-constrained pricing frontier.",
+          "tab:fairness_frontier",
+          notes="Gini is computed against claim amounts. Gaps are maximum absolute deviations of relative group loss ratios from one across sex, region, vehicle use, and age group. Credit quartile is reported separately as a non-protected proxy. The constrained tariff at tolerance 0.20 is used in Figure 8.",
+          col_spec="lrrrrrrr")
+
+    fg = pd.read_csv(TABLES / "table27_fairness_groups_compare.csv")
+    fg["Attribute"] = fg.attribute.map({
+        "sex": "Sex", "region": "Region", "car_use": "Vehicle use",
+        "age_group": "Age group", "credit_quartile": "Credit quartile"})
+    fg["Base"] = fg.relative_lr_baseline.map(lambda v: f"{v:.3f}")
+    fg["Const"] = fg.relative_lr_constrained.map(lambda v: f"{v:.3f}")
+    fg = fg[["Attribute", "group", "Base", "Const"]]
+    fg.columns = ["Attribute", "Group", "Baseline", "Constrained"]
+    write(fg, "tabA7_fairness_groups",
+          "Group relative loss ratios under the baseline and constrained tariffs.",
+          "tab:fairness_groups_appendix",
+          notes="Relative loss ratio is the group loss ratio divided by the portfolio loss ratio. The constrained tariff corresponds to tolerance 0.20 in Table 12.",
+          col_spec="llrr")
+
     print("Tables written to", OUT)
 
 

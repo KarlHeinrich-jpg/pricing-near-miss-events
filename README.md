@@ -10,6 +10,7 @@ The project builds an intensity-weighted **near-miss index (NMI)** from the publ
 2. **Interpretability** — SHAP and accumulated local effects (ALE) for a compact boosting model.
 3. **Dynamic pricing** — Monte Carlo scoring-window analysis and a mid-year behaviour-shock simulation.
 4. **Causal content and fairness** — double/debiased machine learning (DML), causal forests, placebo tests, E-values, proxy-predictability AUCs, group loss ratios, equalized odds, and an unawareness test.
+5. **Fairness-constrained pricing** — constrained reweighting of the near-miss weight and premium compression, tracing the accuracy–fairness frontier.
 
 A small real French telematics portfolio (`fretelematic`, n = 1,177) provides a directional external validation.
 
@@ -60,6 +61,7 @@ Run the scripts from the project root in this order:
 | `code/08_figures.py` | All manuscript figures (PDF + PNG) | `results/figures/fig01–07` |
 | `code/09_tables.py` | Compact LaTeX tables | `results/tables/manuscript/*.tex` |
 | `code/10_robust.py` | Alternative NMI constructions and exposure offsets | `tableA5–A6` |
+| `code/11_fairness_pricing.py` | Fairness-constrained pricing grid and Pareto frontier | `table24–27`, `fig08` |
 
 Example:
 
@@ -77,6 +79,7 @@ python code/07_external.py
 python code/08_figures.py
 python code/09_tables.py
 python code/10_robust.py
+python code/11_fairness_pricing.py
 ```
 
 The random seed is `20240613`. Monte Carlo simulations use 150–200 replications; the DML placebo uses 12 permutations. Runtime is roughly 20–40 minutes on a laptop, dominated by the boosting and DML steps.
@@ -88,6 +91,7 @@ The random seed is `20240613`. Monte Carlo simulations use 150–200 replication
 - A quarterly-updated premium moves the treated group's loss ratio from **0.923 to 0.970** within about one quarter after a 30% braking improvement, at a cost of **2.1% premium volatility**.
 - Telematics predicts region (**AUC 0.80**), age ≤ 25 (**0.82**), and commercial vehicle use (**0.86**). Removing protected attributes does not close group loss-ratio gaps; the rural gap widens from 0.923 to 0.881.
 - The French real-data check is directional: the overall driving score has OR **0.850** (0.759–0.951) per 10 points, but the telematics block does not improve cross-validated AUC in the small sample.
+- A fairness-constrained tariff that raises the near-miss weight from 0.605 to 0.975 reduces the maximum protected-group loss-ratio gap from **0.357 to 0.197** at a Gini cost of **0.004**; a tolerance of 0.30 costs essentially no Gini.
 
 ## Scope and limitations
 
@@ -99,7 +103,7 @@ The random seed is `20240613`. Monte Carlo simulations use 150–200 replication
 ## File map
 
 ```
-code/                 analysis scripts (01–10, 03b, 03c)
+code/                 analysis scripts (01–11, 03b, 03c)
 data/raw/             catelematic13.rda, fretelematic.rda, documentation
 data/processed/       model_data.parquet, predictions, SHAP arrays
 results/figures/      fig01–fig07 (PDF + PNG)
@@ -117,7 +121,7 @@ If you use this code or these results, please cite the manuscript:
   title   = {Near-Miss Telematics in Usage-Based Insurance: Risk Prediction, Pricing, and Fairness},
   author  = {Mei, Kangcheng and Wang, Yile},
   journal = {Risks},
-  year    = {2026},
+  year    = {2027},
   note    = {Manuscript submitted for publication}
 }
 ```

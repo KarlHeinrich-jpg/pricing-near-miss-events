@@ -418,6 +418,75 @@ def fig7():
     save(fig, "fig07_external")
 
 
+
+# --------------------------------------------------------------------------
+# Figure 8: fairness-constrained pricing frontier
+# --------------------------------------------------------------------------
+def fig8():
+    grid = pd.read_csv(TABLES / "table24_fairness_grid.csv")
+    front = pd.read_csv(TABLES / "table25_fairness_frontier.csv")
+    sel = pd.read_csv(TABLES / "table26_fairness_selected.csv")
+    grp = pd.read_csv(TABLES / "table27_fairness_groups_compare.csv")
+
+    fig, axes = plt.subplots(2, 1, figsize=(7.0, 7.2),
+                             gridspec_kw={"height_ratios": [1.0, 1.8]})
+    ax = axes[0]
+    g = grid[(grid.max_gap_prot <= 0.40) & (grid.gini_amt >= 0.625)]
+    ax.scatter(g.max_gap_prot, g.gini_amt, s=7, color=PALETTE["grey"],
+               alpha=0.25, linewidths=0, label="Grid")
+    f = front[front.max_gap_prot <= 0.40].sort_values("max_gap_prot")
+    ax.plot(f.max_gap_prot, f.gini_amt, color=PALETTE["blue"], lw=1.8,
+            label="Pareto frontier")
+    base = sel[sel.label == "Baseline"].iloc[0]
+    con = sel[sel.label == "delta=0.200"].iloc[0]
+    ax.scatter([base.max_gap_prot], [base.gini_amt], color=PALETTE["red"],
+               s=45, zorder=5, label="Baseline")
+    ax.scatter([con.max_gap_prot], [con.gini_amt], color=PALETTE["green"],
+               s=45, zorder=5, label="Constrained ($\\delta=0.20$)")
+    ax.set_xlim(0.18, 0.37)
+    ax.set_ylim(0.629, 0.6355)
+    ax.set_xlabel("Maximum protected-group loss-ratio gap")
+    ax.set_ylabel("Gini (claim amount)")
+    ax.set_title("Accuracy-fairness frontier")
+    ax.legend(fontsize=6, loc="lower right")
+    panel_label(ax, "(a)")
+
+    ax = axes[1]
+    order = [("sex", "Female"), ("sex", "Male"),
+             ("region", "Rural"), ("region", "Urban"),
+             ("car_use", "Farmer"), ("car_use", "Private"),
+             ("car_use", "Commute"), ("car_use", "Commercial"),
+             ("age_group", "16-25"), ("age_group", "26-35"),
+             ("age_group", "36-50"), ("age_group", "51-65"),
+             ("age_group", "66+"),
+             ("credit_quartile", "Q1 (low)"), ("credit_quartile", "Q2"),
+             ("credit_quartile", "Q3"), ("credit_quartile", "Q4 (high)")]
+    lab = {"sex": "Sex", "region": "Region", "car_use": "Use",
+           "age_group": "Age", "credit_quartile": "Credit"}
+    rows = []
+    for attr, name in order:
+        r = grp[(grp.attribute == attr) & (grp.group == name)]
+        if len(r):
+            rows.append((f"{lab[attr]}: {name}", float(r.relative_lr_baseline.iloc[0]),
+                         float(r.relative_lr_constrained.iloc[0])))
+    y = np.arange(len(rows))[::-1]
+    for i, (name, a, b) in enumerate(rows):
+        ax.plot([a, b], [y[i], y[i]], color="grey", lw=0.9, zorder=2)
+    ax.scatter([r[1] for r in rows], y, color=PALETTE["grey"], s=26,
+               label="Baseline", zorder=3)
+    ax.scatter([r[2] for r in rows], y, color=PALETTE["blue"], s=26,
+               marker="s", label="Constrained", zorder=3)
+    ax.axvline(1.0, color="black", lw=0.9, ls=":")
+    ax.set_yticks(y)
+    ax.set_yticklabels([r[0] for r in rows], fontsize=6.5)
+    ax.set_xlabel("Relative loss ratio (portfolio = 1)")
+    ax.set_title("Group loss ratios under the baseline and constrained tariffs")
+    ax.legend(fontsize=6, loc="lower right")
+    panel_label(ax, "(b)")
+    fig.tight_layout(h_pad=1.6)
+    save(fig, "fig08_fairness_frontier")
+
+
 if __name__ == "__main__":
     fig1()
     fig2()
@@ -426,4 +495,5 @@ if __name__ == "__main__":
     fig5()
     fig6()
     fig7()
+    fig8()
     print("Figures written to", FIGURES)

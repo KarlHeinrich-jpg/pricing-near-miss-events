@@ -92,3 +92,24 @@ We measure proxy predictability with out-of-fold AUC. For each protected attribu
 We compute two standard group-fairness metrics for the high-risk classification (the top 10\% of predicted premium): demographic parity, the difference in the share of each group classified as high risk, and equalized odds, the difference in true-positive and false-positive rates conditional on actual claim status. These metrics are descriptive and can conflict.
 
 We also estimate an unaware tariff that removes sex, region, vehicle use, and territory from every component: frequency, positive-payment probability, and severity. If the group loss ratios move toward one, the protected attributes were doing independent work. If they do not, the remaining variables carry the same information. We also decompose the log premium into traditional, context, and near-miss contributions by multiplying each coefficient by the deviation of its variable from the sample mean. The decomposition shows how much of a group's premium gap is attributable to the near-miss signal rather than to traditional factors.
+
+\subsection{Fairness-Constrained Pricing}
+\label{sec:fair_pricing_methods}
+
+The pricing and fairness results describe two ends of one tariff design problem: the near-miss weight and premium spread that determine loss ratios also determine group loss ratios. We make this trade-off explicit with a constrained pricing experiment.
+
+Let $\pi_i^{\mathrm{base}}$ be the baseline pure premium and $\beta$ the Poisson coefficient on the NMI. Write $\log \pi_i^{\mathrm{other}} = \log \pi_i^{\mathrm{base}} - \beta\,\mathrm{NMI}_i$. A two-parameter tariff family is
+\begin{equation}
+\log \pi_i(\theta,\phi) = m_\pi + \phi\left(\log \pi_i^{\mathrm{other}} + \theta\,\mathrm{NMI}_i - m_\pi\right),
+\label{eq:fair-tariff}
+\end{equation}
+where $\theta$ is the near-miss weight, $\phi$ compresses the log-premium schedule around its mean, and $m_\pi$ is the mean of $\log \pi^{\mathrm{base}}$. The baseline tariff is $\theta=\beta$, $\phi=1$. Premiums are rescaled to the baseline total, so the comparison is revenue neutral.
+
+For a fairness tolerance $\delta$, the constrained tariff solves
+\begin{equation}
+\max_{\theta,\phi}\ \mathrm{Gini}\big(\pi(\theta,\phi)\big)
+\quad \text{subject to}\quad
+\max_{g\in\mathcal{G}}\left|\frac{\mathrm{LR}_g(\theta,\phi)}{\mathrm{LR}_{\mathrm{port}}(\theta,\phi)}-1\right|\le \delta,
+\label{eq:fair-opt}
+\end{equation}
+where $\mathcal{G}$ contains sex, region, vehicle use, and age group, and $\mathrm{LR}_g$ is the group loss ratio. Credit quartile is a non-protected proxy and is reported separately. We trace the Pareto frontier by evaluating a $50\times31$ grid of $(\theta,\phi)$ values; for each tolerance, we select the feasible point with the highest Gini against claim amounts. The frontier quantifies the accuracy cost of a fairness constraint and shows which policy parameter does the work.

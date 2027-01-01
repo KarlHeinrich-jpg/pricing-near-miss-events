@@ -1,0 +1,22 @@
+{
+  "beta_nmi": 0.6050236840041155,
+  "baseline_gini_amt": 0.6344977265384906,
+  "baseline_gini_nb": 0.5424516320474777,
+  "baseline_max_gap_protected": 0.35741699891080725,
+  "baseline_max_gap_all": 0.4551948343675515,
+  "baseline_gaps": {
+    "sex": 0.09397592875703964,
+    "region": 0.07604763309645679,
+    "car_use": 0.35741699891080725,
+    "age_group": 0.19419815496165027,
+    "credit_quartile": 0.4551948343675515
+  },
+  "frontier_min_gap_protected": 0.1929829356499997,
+  "frontier_gini_at_min_gap": 0.6298265769553067,
+  "chosen_delta": 0.2,
+  "chosen_theta": 0.9749999999999999,
+  "chosen_phi": 1.0,
+  "chosen_gini_amt": 0.6304973899010403,
+  "chosen_max_gap_protected": 0.1972899344346214,
+  "chosen_max_gap_all": 0.4434943520418897
+}

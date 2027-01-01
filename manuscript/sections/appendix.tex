@@ -46,3 +46,10 @@ Table~\ref{tab:unaware} reports the loss ratios of the aware and unaware tariffs
 \subsection*{A.6. Reproducibility}
 
 The analysis uses the public \texttt{catelematic13} and \texttt{fretelematic} datasets from the \texttt{CASdatasets} R package. The Python pipeline loads the \texttt{.rda} files, constructs the features, estimates the models, and writes the tables and figures. The random seed is fixed at 20240613. The full coefficient table for the main Poisson model, the SHAP values, the ALE grids, and the simulation draws are available in the replication package. The code is organized as a sequence of numbered scripts: data preparation, frequency--severity models, machine learning and interpretability, dynamic pricing, causal estimation, fairness, external validation, figures, tables, and robustness checks.
+
+\subsection*{A.7. Group Loss Ratios under the Constrained Tariff}
+\label{app:fairgroups}
+
+Table~\ref{tab:fairness_groups_appendix} reports group relative loss ratios under the baseline and the constrained tariff at tolerance 0.20. The constrained tariff moves the farmer ratio from 0.643 to 0.803 and the 16--25 ratio from 1.194 to 1.100, while the credit-quartile gaps remain essentially unchanged. The constrained tariff is a reweighting of the near-miss index, not a group-specific multiplier; it uses no protected attribute at scoring time.
+
+\input{../results/tables/manuscript/tabA7_fairness_groups}

@@ -1,0 +1,29 @@
+\begin{table}[H]
+\centering
+\caption{Group relative loss ratios under the baseline and constrained tariffs.}
+\label{tab:fairness_groups_appendix}
+\begin{tabular}{llrr}
+\toprule
+Attribute & Group & Baseline & Constrained \\
+\midrule
+Sex & Female & 0.906 & 0.913 \\
+Sex & Male & 1.079 & 1.072 \\
+Region & Rural & 0.924 & 1.056 \\
+Region & Urban & 1.015 & 0.990 \\
+Vehicle use & Commercial & 1.189 & 1.193 \\
+Vehicle use & Commute & 0.989 & 0.978 \\
+Vehicle use & Farmer & 0.643 & 0.803 \\
+Vehicle use & Private & 1.005 & 1.027 \\
+Age group & 16-25 & 1.194 & 1.100 \\
+Age group & 26-35 & 1.031 & 1.020 \\
+Age group & 36-50 & 0.965 & 0.956 \\
+Age group & 51-65 & 1.024 & 1.071 \\
+Age group & 66+ & 0.856 & 0.878 \\
+Credit quartile & Q1 (low) & 1.214 & 1.185 \\
+Credit quartile & Q2 & 0.948 & 0.963 \\
+Credit quartile & Q3 & 0.545 & 0.557 \\
+Credit quartile & Q4 (high) & 0.800 & 0.845 \\
+\bottomrule
+\multicolumn{4}{p{\linewidth}}{\footnotesize Relative loss ratio is the group loss ratio divided by the portfolio loss ratio. The constrained tariff corresponds to tolerance 0.20 in Table 12.} \\
+\end{tabular}
+\end{table}

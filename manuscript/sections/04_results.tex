@@ -54,7 +54,7 @@ Table~\ref{tab:dynamic} and Figure~\ref{fig:dynamic} report the behaviour-shock 
 
 The scoring-window sensitivity analysis is reported in Appendix~A.2. The Gini index is essentially flat across 30-, 60-, 90-, 180-, and 365-day windows (0.565 in all cases). The near-miss component is a small part of the total premium, so changing the window does not change the cross-sectional ranking much. The window does change premium volatility and the degree of cross-subsidy. With a portfolio prior, volatility rises from 0.47\% for a 30-day window to 0.97\% for a 365-day window; with a last-year prior, it rises from 1.95\% to 2.40\%. The top premium quintile has a loss ratio of 0.95 at 30 days and 0.83 at 365 days, while the bottom quintile has a loss ratio of 1.25 and 1.41. Shorter windows compress the premium schedule toward the mean, which reduces volatility but increases cross-subsidy from low-risk to high-risk policies.
 
-The two simulations point to a coherent interpretation. The value of dynamic pricing is not that it ranks policies better in a cross-section; the value is that it responds to change. A tariff that updates quarterly corrects a loss ratio after a behaviour change within about one quarter. The cost is premium volatility and the need for a credibility rule that prevents short windows from overreacting to noise. The insurer's choice of window is therefore a choice about how much cross-subsidy to tolerate, not about how well the tariff ranks risk.
+The two simulations point to a coherent interpretation. The value of dynamic pricing is not that it ranks policies better in a cross-section; the value is that it responds to change. A tariff that updates quarterly corrects a loss ratio after a behaviour change within about one quarter. The cost is premium volatility and the need for a credibility rule that prevents short windows from overreacting to noise. The insurer's choice of window is therefore a choice about how much cross-subsidy to tolerate, not about how well the tariff ranks risk. These pricing results and the fairness audit are two ends of the same tariff: the near-miss weight that drives the loss ratios in this section also determines how the tariff distributes costs across groups. Section~\ref{sec:fair_pricing} makes that trade-off explicit.
 
 \input{../results/tables/manuscript/tab06_dynamic}
 
@@ -118,7 +118,7 @@ The unawareness test shows that removing protected attributes does not fix the p
 
 The premium decomposition shows how much of the age gap comes from the near-miss index. The near-miss contribution to the log premium is $+0.121$ for drivers aged 16--25, $+0.105$ for ages 26--35, $+0.075$ for ages 36--50, $-0.049$ for ages 51--65, and $-0.126$ for ages 66 and over. The gap between the youngest and oldest groups is 0.247 log points, or about 28\% of the premium, attributable to the near-miss component alone. Traditional factors contribute little to the age gradient; driving context contributes about 0.14 log points for the youngest group and $-0.20$ for the oldest. The near-miss index is therefore not a neutral measure of behaviour: it is correlated with age, and it transmits that correlation into the premium.
 
-The equalized-odds gaps tell a similar story. For the high-risk classification (top 10\% of predicted premium), the true-positive-rate gap is 0.454 across age groups, 0.495 across vehicle-use groups, 0.569 across credit quartiles, 0.234 across regions, and 0.051 across sexes. The demographic-parity gaps are 0.183, 0.157, 0.247, 0.051, and 0.002, respectively. These gaps are descriptive, but they show that the tariff's high-risk flag is not equally accurate across groups.
+The equalized-odds gaps tell a similar story. For the high-risk classification (top 10\% of predicted premium), the true-positive-rate gap is 0.454 across age groups, 0.495 across vehicle-use groups, 0.569 across credit quartiles, 0.234 across regions, and 0.051 across sexes. The demographic-parity gaps are 0.183, 0.157, 0.247, 0.051, and 0.002, respectively. These gaps are descriptive, but they show that the tariff's high-risk flag is not equally accurate across groups. The audit shows where the tariff stands. The next question is where it could stand: the near-miss weight and the premium schedule are policy variables, and Section~\ref{sec:fair_pricing} treats them as such.
 
 \input{../results/tables/manuscript/tab09_proxy}
 \input{../results/tables/manuscript/tab10_groups}
@@ -128,6 +128,26 @@ The equalized-odds gaps tell a similar story. For the high-risk classification (
 \includegraphics[width=\textwidth]{fig06_fairness.pdf}
 \caption{Fairness and proxy audit. Panel (a) shows the out-of-fold AUC for predicting each protected attribute from telematics features only. Panel (b) compares group loss ratios under the full tariff (aware) and a tariff that removes sex, region, vehicle use, and territory from every component (unaware). Panel (c) decomposes the mean log premium by age group into traditional, driving-context, and near-miss contributions.}
 \label{fig:fairness}
+\end{figure}
+
+\subsection{Fairness-Constrained Pricing}
+\label{sec:fair_pricing}
+
+The pricing and fairness results are two ends of the same design problem. The near-miss weight that fits the frequency model also determines how much the tariff separates high- and low-NMI groups; the fairness audit showed that this separation leaves group loss-ratio gaps. We now ask how much predictive accuracy an insurer must give up to meet a fairness tolerance.
+
+Figure~\ref{fig:fairness_frontier} and Table~\ref{tab:fairness_frontier} report the frontier. The baseline tariff has a maximum protected-group gap of 0.357 (vehicle use) and a Gini of 0.6345 against claim amounts. Raising the near-miss weight from $\beta=0.605$ to $\theta=0.975$ reduces the maximum gap to 0.197 at a Gini of 0.6305. The Gini cost is 0.004, or 0.6\% of the baseline, while the gap falls by 45\%. A tolerance of 0.30 is met at $\theta=0.750$ with essentially no Gini loss (0.6345), and a tolerance of 0.25 at $\theta=0.875$ with a Gini of 0.6328. The minimum gap on the grid is 0.193 at $\theta=1.0$, with a Gini of 0.6298.
+
+The frontier has a simple interpretation. The likelihood-optimal NMI weight is too low for fairness: it leaves low-NMI groups such as farmers and older drivers with loss ratios below one, and high-NMI groups such as young drivers and commercial users with loss ratios above one. Raising $\theta$ lowers the premium of low-NMI groups and raises that of high-NMI groups, moving both toward the portfolio average. The constrained optimum keeps $\phi=1$: compressing the premium schedule lowers the Gini and does not reduce the protected gap. The frontier therefore separates the two pricing tools. The near-miss weight is the fairness-relevant instrument; premium compression is not.
+
+The frontier does not close the credit gap. At the constrained tariff, the credit-quartile gap is 0.443, because credit score is a strong non-protected predictor that is not part of the fairness constraint. A regulator that treats credit as a protected proxy would face a steeper frontier. The frontier for the four protected attributes should therefore be read as a lower bound on the cost of fairness.
+
+\input{../results/tables/manuscript/tab12_fairness_frontier}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig08_fairness_frontier.pdf}
+\caption{Fairness-constrained pricing frontier. Panel (a) shows the feasible grid of tariff parameters (grey), the Pareto frontier (blue), the baseline tariff (red), and the constrained tariff at tolerance 0.20 (green). The vertical axis is the Gini index against claim amounts; the horizontal axis is the maximum absolute deviation of relative group loss ratios from one across sex, region, vehicle use, and age group. Panel (b) compares group relative loss ratios under the baseline and constrained tariffs; credit quartiles are shown as a non-protected proxy. Premiums are rescaled to the baseline total.}
+\label{fig:fairness_frontier}
 \end{figure}
 
 \subsection{Real-Data Validation}
