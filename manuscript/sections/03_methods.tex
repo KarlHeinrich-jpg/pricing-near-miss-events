@@ -22,7 +22,7 @@ where $\mu_b$ and $\sigma_b$ are the training-sample mean and standard deviation
 \end{equation}
 The index is expressed in standard-deviation units. A one-unit increase is a one-standard-deviation increase in the average standardised log event rate.
 
-The construction uses the intensity information rather than discarding it by summing bins, limits the influence of high-event policies through the log transform, and puts the three behaviours on a common scale. Appendix~A.1 reports alternatives: equal weights, raw counts, and the first principal component.
+The construction is motivated by four properties. Intensity monotonicity: holding the number of events fixed, shifting events toward higher intensity bins increases $S_b$; an unweighted count is invariant to such a shift. Scale invariance of the log-rate: a common rescaling of event rates shifts $\log S_b$ by an additive constant, which training-sample standardisation removes; the $\log(1+S_b)$ smoothing affects only the lowest counts. Tail robustness: the log transform limits the influence of a single extreme event. Decomposability: the NMI is the average of three component z-scores, which makes the premium decomposition in Section~4.5 additive. Appendix~A.1 reports alternatives: equal weights, raw counts, and the first principal component. In this portfolio the weighted and unweighted versions are nearly indistinguishable in prediction (IRR 1.831 versus 1.823; Gini 0.5654 versus 0.5649); we retain the weighted version for the properties above, not for a predictive gain.
 
 We also define three driving-context variables. The night-driving share is the sum of the shares of driving in the 2 a.m., 3 a.m., and 4 a.m. hours. The rush-hour share is the sum of the morning and afternoon rush-hour shares. The weekend share is the share of driving on Saturday and Sunday. These variables describe when and how much a person drives; they are not near-miss events.
 
@@ -61,13 +61,13 @@ The scoring-window simulation varies the scoring window. For a window of $w$ day
 \qquad Z_w = \frac{m_w}{m_w + k},
 \label{eq:credibility}
 \end{equation}
-where $m_w$ is window mileage and $k$ is a credibility parameter. We consider two priors: the portfolio mean (a new policy with no history) and the policy's last-year NMI (a renewal). The parameter $k$ is calibrated on a grid to maximise the Gini index of the resulting premium. The premium is $\exp(\ell_i + \beta\,\widehat{\text{NMI}}_w)$, where $\ell_i$ is the linear predictor of the Poisson model excluding the NMI term and $\beta$ is the NMI coefficient. We report the Gini index, the standard deviation of the change in log premium between two consecutive windows, and the loss ratio of the top and bottom premium quintiles.
+where $m_w$ is window mileage and $k$ is a credibility parameter. Under the Poisson random-effects model, the B\"uhlmann--Straub factor for a policy with mileage $m$ is $Z=m/(m+k)$ with $k=\mu/\tau^2$, where $\mu$ is the mean event rate and $\tau^2$ the between-policy variance \citep{buhlmann1967experience,buhlmann1970credibility}. We consider two priors: the portfolio mean (a new policy with no history) and the policy's last-year NMI (a renewal). The parameter $k$ is calibrated on a grid to maximise the Gini index of the resulting premium; Appendix~A.10 compares this grid value with the B\"uhlmann--Straub value. The premium is $\exp(\ell_i + \beta\,\widehat{\text{NMI}}_w)$, where $\ell_i$ is the linear predictor of the Poisson model excluding the NMI term and $\beta$ is the NMI coefficient. We report the Gini index, the standard deviation of the change in log premium between two consecutive windows, and the loss ratio of the top and bottom premium quintiles.
 
 The behaviour-shock simulation introduces a behaviour change. At the start of month 7, a random 30\% of policies reduce their harsh-braking score by 30\%. The remaining 70\% are untreated. We simulate monthly event counts and monthly claims. Expected claims before the change are the fitted Poisson means; after the change they are multiplied by $\exp(\beta\,\Delta\text{NMI}_i)$, where $\Delta\text{NMI}_i$ is the change in the index implied by the braking reduction. A static tariff keeps the prior-year premium for all 12 months. A dynamic tariff updates the NMI at the end of each quarter, using the observed events in that quarter and the credibility rule in Equation~\eqref{eq:credibility}, and applies the new premium in the next quarter. We report the loss ratio in months 7--12 for treated and untreated policies, the volatility of quarterly log premiums, and the average number of quarters until the premium change reaches half of the full effect.
 
-\subsection{Causal Effects and Heterogeneity}
+\subsection{Confounder-Adjusted Effects and Heterogeneity}
 
-The causal estimand is the effect of a one-standard-deviation increase in a telematics signal on the annual claim rate, conditional on observed confounders. We use the partially linear model in Equation~\eqref{eq:dml},
+The target estimand is the conditional association between a one-standard-deviation increase in a telematics signal and the annual claim rate, given observed confounders. We use the partially linear model in Equation~\eqref{eq:dml},
 \begin{equation}
 Y_i = \theta T_i + g(\boldsymbol{W}_i) + \varepsilon_i, \qquad
 T_i = m(\boldsymbol{W}_i) + \nu_i,
@@ -77,15 +77,19 @@ where $Y_i$ is the claim rate, $T_i$ is the standardised signal, $\boldsymbol{W}
 
 The controls are deliberately rich. They include mileage, time-of-day and day-of-week shares, and the other behaviour scores. The estimate therefore asks whether a driver with a higher braking score has more claims than a driver with the same mileage, the same driving context, and the same acceleration and turning scores. This is a demanding comparison, and it is the relevant one for pricing: the tariff already includes the other signals.
 
+The partially linear model imposes a linear effect of $T$. If the true conditional association is nonlinear, the linear DML estimator converges to a weighted average of marginal effects, with weights proportional to the conditional variance of $T$ given $\boldsymbol{W}$; it is not a constant point effect. The ALE curve in Figure~3 and the piecewise-linear DML in Appendix~A.9 show that the association is steeper at high NMI values. We therefore report the linear estimate as an average effect and the spline estimate as a shape check.
+
 We probe robustness in several ways. We estimate the effect with progressively larger control sets, from no controls to the full set. We run a placebo test that randomly permutes the treatment and re-estimates the model; a credible estimator should produce a distribution centred at zero. We report the E-value, the minimum strength of association that an unmeasured confounder would need with both the treatment and the outcome to explain away the estimate \citep{vanderweele2017sensitivity}. We use log mileage as a positive control: mileage should raise claims, and the sign and significance of the estimate check the procedure.
 
-Heterogeneity is estimated with a causal forest \citep{wager2018estimation,athey2019generalized}. The forest estimates conditional average treatment effects (CATE) as a function of age, region, sex, credit score, log mileage, and vehicle use. We report group means of the CATE for age, region, sex, and vehicle use. The forest confidence intervals are wide in small groups; we interpret the point estimates as descriptive patterns, not as precise subgroup effects.
+Heterogeneity is estimated with a causal forest \citep{wager2018estimation,athey2019generalized}. The forest estimates conditional average effects (CATE, its effect parameter) as a function of age, region, sex, credit score, log mileage, and vehicle use. We report group means of the CATE for age, region, sex, and vehicle use. The forest confidence intervals are wide in small groups; we interpret the point estimates as descriptive patterns, not as precise subgroup effects.
 
 Estimates are conditional on observed confounders and describe the synthetic benchmark; they are not structural causal parameters for the insurer's portfolio.
 
 \subsection{Fairness and Proxy Audit}
 
 The fairness audit asks whether the tariff reproduces group disparities and whether telematics signals carry protected information. We consider sex, region (rural or urban), vehicle use, age group, and credit quartile. For each group we compute the loss ratio (claims divided by premium), the relative loss ratio (the group loss ratio divided by the portfolio loss ratio), and the disparate-impact ratio (the group's share of premium divided by its share of policies). A relative loss ratio below one means the group pays more than its claims; a ratio above one means it pays less.
+
+Loss-ratio parity is a cross-subsidy criterion, not the only fairness concept. It asks that each group's premium cover its claims; it corresponds to a regulatory philosophy of risk-sharing across groups and differs from disparate treatment (not using protected attributes) and disparate impact (equal selection rates). We use it because it is the natural actuarial metric and because the frontier can be expressed in premium space; the audit also reports demographic parity and equalized odds. \citet{lindholm2022discrimination} discuss discrimination-free pricing from a causal perspective.
 
 We measure proxy predictability with out-of-fold AUC. For each protected attribute, we train a LightGBM classifier on telematics features only and evaluate it with five stratified folds. An AUC of 0.5 means the telematics features carry no information about the attribute; an AUC above 0.7 means they carry substantial information. We repeat the exercise with traditional non-protected features added.
 
@@ -113,3 +117,52 @@ For a fairness tolerance $\delta$, the constrained tariff solves
 \label{eq:fair-opt}
 \end{equation}
 where $\mathcal{G}$ contains sex, region, vehicle use, and age group, and $\mathrm{LR}_g$ is the group loss ratio. Credit quartile is a non-protected proxy and is reported separately. We trace the Pareto frontier by evaluating a $50\times31$ grid of $(\theta,\phi)$ values; for each tolerance, we select the feasible point with the highest Gini against claim amounts. The frontier quantifies the accuracy cost of a fairness constraint and shows which policy parameter does the work.
+
+The fixed-model frontier has a local structure that explains its shape. Let $P_g(\theta,\phi)=n_g^{-1}\sum_{i\in g}\pi_i(\theta,\phi)$ be the average premium in group $g$, and define the premium-weighted group means
+\begin{equation}
+\tilde N_g(\theta,\phi)=\frac{\sum_{i\in g}\pi_i\,\mathrm{NMI}_i}{\sum_{i\in g}\pi_i},
+\qquad
+\tilde L_g(\theta,\phi)=\frac{\sum_{i\in g}\pi_i\,\ell_i}{\sum_{i\in g}\pi_i},
+\label{eq:groupmeans}
+\end{equation}
+where $\ell_i=\log\pi_i^{\mathrm{other}}$. Because premiums are rescaled to the baseline total, the portfolio premium is constant in $(\theta,\phi)$; the relative loss ratio is $\mathrm{RLR}_g=(C_g/P_g)/(C/P)$, with $C_g$ the group claim amount and $C$ the portfolio claim amount. Differentiating $\log\mathrm{RLR}_g$ gives
+\begin{equation}
+\frac{\partial\log\mathrm{RLR}_g}{\partial\theta}=-\phi\,\tilde N_g,
+\qquad
+\frac{\partial\log\mathrm{RLR}_g}{\partial\phi}=-\left(\tilde L_g+\theta\,\tilde N_g-m_\pi\right).
+\label{eq:rlrderiv}
+\end{equation}
+
+\begin{Proposition}[Sign of the near-miss instrument]
+\label{prop:sign}
+Let $\bar N$ be the portfolio premium-weighted mean of the NMI. If $\tilde N_g>\bar N$, then $\partial\log\mathrm{RLR}_g/\partial\theta<0$; if $\tilde N_g<\bar N$, the derivative is positive. Consequently, if
+\begin{equation}
+\operatorname{sign}\left(\tilde N_g-\bar N\right)=\operatorname{sign}\left(\mathrm{RLR}_g-1\right),
+\label{eq:alignment}
+\end{equation}
+increasing $\theta$ locally reduces $|\mathrm{RLR}_g-1|$.
+\end{Proposition}
+
+\begin{proof}[Proof sketch]
+The first identity in \eqref{eq:rlrderiv} follows by differentiating $P_g$ with respect to $\theta$ and using the fact that the rescaled portfolio premium is fixed. The sign condition \eqref{eq:alignment} makes the derivative of $|\mathrm{RLR}_g-1|$ negative. A full derivation is in Appendix~\ref{app:proofs}.
+\end{proof}
+
+Proposition~\ref{prop:sign} separates the two policy parameters. The $\theta$ derivative is proportional to the group's NMI deviation from the portfolio mean, so it moves a group's loss ratio toward one exactly when the group's NMI is on the same side as its loss-ratio gap. The $\phi$ derivative is proportional to the group's average log-premium level, not to its NMI gap; when $\tilde L_g$ and $\tilde N_g$ are weakly correlated, changing $\phi$ moves high-premium groups in one direction and low-premium groups in the other without targeting the NMI-driven gap. This is the sense in which the near-miss weight is the fairness-relevant instrument and premium compression is not.
+
+\begin{Proposition}[Local accuracy--fairness frontier]
+\label{prop:local}
+Let $M(\theta,\phi)=\max_g|\mathrm{RLR}_g(\theta,\phi)-1|$ and let $G(\theta,\phi)$ be the Gini index of $\pi(\theta,\phi)$ against claim amounts. Fix $\phi$. Suppose that at $\theta=\beta$ the group(s) attaining $M$ satisfy \eqref{eq:alignment} strictly, so $\partial M/\partial\theta<0$ at $\beta$. If $G$ is differentiable at $\beta$, then for small $\Delta>0$,
+\begin{equation}
+M(\beta+\Delta)=M(\beta)+M'(\beta)\Delta+O(\Delta^2)<M(\beta),
+\quad
+G(\beta+\Delta)-G(\beta)=G'(\beta)\Delta+O(\Delta^2).
+\label{eq:localfrontier}
+\end{equation}
+If, in addition, $G'(\beta)=0$ (the baseline is at or near a stationary point of the Gini index, or the Gini is locally flat), the accuracy cost is second order: $G(\beta+\Delta)-G(\beta)=O(\Delta^2)$.
+\end{Proposition}
+
+\begin{proof}[Proof sketch]
+The first-order term in $M$ follows from \eqref{eq:rlrderiv} and the strict alignment condition; the Taylor expansion of $G$ gives the second equation. The second-order statement follows by setting $G'(\beta)=0$. The appendix gives the algebra.
+\end{proof}
+
+Proposition~\ref{prop:local} is a local comparative-static statement for the fixed-model tariff, not a global theorem and not a claim about the re-estimated model. It explains why the empirical frontier can be flat near the baseline: the likelihood-optimal weight $\beta$ is close to the weight at which the Gini index is locally flat, so a small increase in $\theta$ buys a first-order reduction in the maximum gap at a second-order Gini cost. Section~4.6 shows that this fixed-model gain is not preserved when the remaining coefficients are re-estimated, which delimits the policy interpretation of the proposition.

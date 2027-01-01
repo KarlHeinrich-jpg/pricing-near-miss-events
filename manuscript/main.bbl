@@ -48,6 +48,20 @@ Ayuso, Mercedes, Montserrat Guill{\'e}n, and Ana~M. P{\'e}rez-Mar{\'i}n. 2016.
 \newblock
   doi:{\changeurlcolor{black}\href{https://doi.org/10.3390/risks4020010}{\detokenize{10.3390/risks4020010}}}.
 
+\bibitem[\protect\citeauthoryear{B{\"u}hlmann}{B{\"u}hlmann}{1967}]{buhlmann1967experience}
+B{\"u}hlmann, Hans. 1967.
+\newblock Experience rating and credibility.
+\newblock {\em ASTIN Bulletin\/}~{\em 4\/}(3), 199--207.
+\newblock
+  doi:{\changeurlcolor{black}\href{https://doi.org/10.1017/S0515036100008989}{\detokenize{10.1017/S0515036100008989}}}.
+
+\bibitem[\protect\citeauthoryear{B{\"u}hlmann and Straub}{B{\"u}hlmann and
+  Straub}{1970}]{buhlmann1970credibility}
+B{\"u}hlmann, Hans and Erwin Straub. 1970.
+\newblock Glaubw{\"u}rdigkeit f{\"u}r schadens{\"a}tze.
+\newblock {\em Mitteilungen der Vereinigung Schweizerischer
+  Versicherungsmathematiker\/}~{\em 70}, 111--133.
+
 \bibitem[\protect\citeauthoryear{Chen and Guestrin}{Chen and
   Guestrin}{2016}]{chen2016xgboost}
 Chen, Tianqi and Carlos Guestrin. 2016.

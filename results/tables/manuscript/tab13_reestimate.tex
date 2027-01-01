@@ -1,0 +1,15 @@
+\begin{table}[H]
+\centering
+\caption{Fixed-model frontier versus re-estimated frequency model.}
+\label{tab:fairness_reestimate}
+\begin{tabular}{lrrrrrr}
+\toprule
+Scenario & $\theta$ & Gini & Max gap & Car use & Age & Credit \\
+\midrule
+Fixed-model baseline & 0.605 & 0.6345 & 0.357 & 0.357 & 0.194 & 0.455 \\
+Fixed-model, $\theta=0.975$ & 0.975 & 0.6305 & 0.197 & 0.197 & 0.122 & 0.443 \\
+Re-estimated, $\theta=0.975$ & 0.975 & 0.6269 & 0.360 & 0.360 & 0.178 & 0.455 \\
+\bottomrule
+\multicolumn{7}{p{\linewidth}}{\footnotesize The first two rows hold the non-NMI coefficients fixed at the baseline estimates; the third row fixes $\theta=0.975$ and re-estimates the remaining frequency coefficients by Poisson maximum likelihood (severity and positive-payment components are held at their baseline estimates). Gini is against claim amounts; gaps are maximum absolute deviations of relative group loss ratios from one. Sex and region gaps are below 0.10 in all three rows.} \\
+\end{tabular}
+\end{table}

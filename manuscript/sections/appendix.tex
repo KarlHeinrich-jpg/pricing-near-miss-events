@@ -1,16 +1,18 @@
 \section*{Appendix}
 \setcounter{table}{0}
 \renewcommand{\thetable}{A\arabic{table}}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{A\arabic{figure}}
 \addcontentsline{toc}{section}{Appendix}
 
 \subsection*{A.1. Robustness of the Near-Miss Construction}
 \label{app:robust}
 
-Table~\ref{tab:altindex} reports four alternative constructions of the near-miss index. The weighted index used in the main text has an incidence-rate ratio of 1.831 and a test-sample Gini of 0.5654. An unweighted event count, which gives every event the same weight, produces 1.823 and 0.5649. The first principal component of the three standardised log scores produces 1.418 and 0.5654. A braking-only index produces 1.585 and 0.5606. All four constructions are positive, precise, and economically meaningful. The braking-only index is weaker, which supports the decision to combine braking, acceleration, and turning rather than relying on a single behaviour.
+Table~\ref{tab:altindex} reports four alternative constructions of the near-miss index. The weighted index used in the main text has an incidence-rate ratio of 1.831 and a test-sample Gini of 0.5654. An unweighted event count, which gives every event the same weight, produces 1.823 and 0.5649. The first principal component of the three standardised log scores produces 1.418 and 0.5654. A braking-only index produces 1.585 and 0.5606. All four constructions are positive, precise, and economically meaningful. The weighted and unweighted versions are nearly identical in prediction (IRR 1.831 versus 1.823; Gini 0.5654 versus 0.5649), so the weighted version is not selected for a predictive gain; it is retained for the intensity properties in Section~3.1. The first principal component gives a lower IRR (1.418) because acceleration, braking, and turning are only moderately correlated (pairwise correlations 0.32--0.67); the first component loads less on turning (0.46 versus 0.62--0.63 for acceleration and braking), so equal weighting preserves turning's signal. The braking-only index is weaker (1.585 and 0.5606), which supports combining the three behaviours rather than relying on a single one.
 
 Table~\ref{tab:offset} reports the exposure-offset robustness. Replacing the policy-year offset with a mileage offset changes the near-miss incidence-rate ratio from 1.831 to 1.855 and the Gini from 0.5654 to 0.5578. The near-miss effect is robust to how exposure is measured.
 
-The gradient-boosting models required calibration to the validation-sample claim total. The factors are 1.46 for LightGBM, 1.35 for XGBoost, 1.29 for CatBoost, and 1.24 for the compact interpretability model. The uncalibrated models rank policies well but underpredict the mean claim rate. We report calibrated metrics in the main text and treat the calibration step as part of the model-development process.
+The gradient-boosting models required calibration to the validation-sample claim total. The factors are 1.46 for LightGBM, 1.35 for XGBoost, 1.29 for CatBoost, and 1.24 for the compact interpretability model. The uncalibrated models rank policies well but underpredict the mean claim rate. A Poisson log-linear recalibration of the LightGBM predictions on the validation sample gives a slope of 1.00 and an intercept of 0.29, so the adjustment is a level shift rather than a distortion of the ranking. We report calibrated metrics in the main text and treat the calibration step as part of the model-development process.
 
 \input{../results/tables/manuscript/tabA5_alt}
 \input{../results/tables/manuscript/tabA6_offset}
@@ -45,7 +47,7 @@ Table~\ref{tab:unaware} reports the loss ratios of the aware and unaware tariffs
 
 \subsection*{A.6. Reproducibility}
 
-The analysis uses the public \texttt{catelematic13} and \texttt{fretelematic} datasets from the \texttt{CASdatasets} R package. The Python pipeline loads the \texttt{.rda} files, constructs the features, estimates the models, and writes the tables and figures. The random seed is fixed at 20240613. The full coefficient table for the main Poisson model, the SHAP values, the ALE grids, and the simulation draws are available in the replication package. The code is organized as a sequence of numbered scripts: data preparation, frequency--severity models, machine learning and interpretability, dynamic pricing, causal estimation, fairness, external validation, figures, tables, and robustness checks.
+The analysis uses the public \texttt{catelematic13} and \texttt{fretelematic} datasets from the \texttt{CASdatasets} R package. The Python pipeline loads the \texttt{.rda} files, constructs the features, estimates the models, and writes the tables and figures. The random seed is fixed at 20240613. The full coefficient table for the main Poisson model, the SHAP values, the ALE grids, and the simulation draws are available in the replication package. The code is organized as a sequence of numbered scripts: data preparation, frequency--severity models, machine learning and interpretability, dynamic pricing, confounder-adjusted estimation, fairness, fairness-constrained pricing, external validation, figures, tables, and robustness checks.
 
 \subsection*{A.7. Group Loss Ratios under the Constrained Tariff}
 \label{app:fairgroups}
@@ -53,3 +55,85 @@ The analysis uses the public \texttt{catelematic13} and \texttt{fretelematic} da
 Table~\ref{tab:fairness_groups_appendix} reports group relative loss ratios under the baseline and the constrained tariff at tolerance 0.20. The constrained tariff moves the farmer ratio from 0.643 to 0.803 and the 16--25 ratio from 1.194 to 1.100, while the credit-quartile gaps remain essentially unchanged. The constrained tariff is a reweighting of the near-miss index, not a group-specific multiplier; it uses no protected attribute at scoring time.
 
 \input{../results/tables/manuscript/tabA7_fairness_groups}
+
+\subsection*{A.8. Real-Data Validation}
+\label{app:external}
+
+Table~\ref{tab:external} and Figure~\ref{fig:external} report the French validation. The traditional model has an in-sample AUC of 0.596 and a pseudo-$R^2$ of 0.011. Adding the telematics scores raises the AUC to 0.609 and the pseudo-$R^2$ to 0.025; the likelihood-ratio test for the four telematics variables is 12.46 ($p=0.014$). Adding the overall driving score raises the AUC to 0.623 and yields an odds ratio of 0.850 per 10 points (95\% CI 0.759--0.951, $p=0.004$): a better overall driving score is associated with lower claim odds. The braking and acceleration scores have odds ratios above one (1.067 and 1.045), but their confidence intervals include one; the cornering score is below one (0.969). The cross-validated AUC does not improve (0.573 traditional versus 0.572 with telematics), which reflects the small sample and the aggregated scores.
+
+The French evidence is directional: it supports the sign of the overall driving-score association and the joint significance of the telematics block, but it cannot validate the intensity-weighted construction because the French data report only aggregate scores.
+
+\input{../results/tables/manuscript/tab11_external}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{fig07_external.pdf}
+\caption{Real-data validation on the French telematics portfolio ($n=1{,}177$). Odds ratios and 95\% confidence intervals from a logistic claim model with heteroskedasticity-robust standard errors. Scores are scaled per 10 points. The overall driving score is from a separate specification that adds it to the telematics model. The overall driving score is negatively associated with claims; component scores are imprecise in this small sample.}
+\label{fig:external}
+\end{figure}
+
+\subsection*{A.9. Piecewise-Linear DML}
+\label{app:spline}
+
+Table~\ref{tab:spline_dml} reports a piecewise-linear DML estimate with knots at the 25th and 75th percentiles of the harsh-braking score. The average marginal effect is 0.0115 (95\% CI 0.0094--0.0136), close to the linear DML estimate of 0.0107. A Wald test rejects the linear specification ($p<0.001$): the fitted slope is 0.002 below the first knot, 0.008 between the knots, and 0.023 above the second, consistent with the convex ALE in Figure~3. The linear estimand should therefore be read as a weighted average of marginal effects, not as a constant point effect. The weights are proportional to the conditional variance of the treatment given the controls, as in the linear projection of a nonlinear response onto a treatment \citep{chernozhukov2018double}.
+
+\input{../results/tables/manuscript/tabA9_spline}
+
+\subsection*{A.10. Credibility Calibration}
+\label{app:credibility}
+
+Under the Poisson random-effects model, the B\"uhlmann--Straub credibility factor for a policy with mileage $m$ is $Z=m/(m+k)$ with $k=\mathbb{E}[\sigma^2]/\mathrm{Var}[\mu]=\mu/\tau^2$, where $\mu$ is the mean event rate and $\tau^2$ the between-policy variance \citep{buhlmann1967experience,buhlmann1970credibility}. For acceleration, braking, and turning event rates, Table~\ref{tab:credibility} gives $k\approx 13$, 17, and 0.3 miles; for the composite NMI, a simulation of the 90-day window variance gives $k\approx 68$ miles. The grid-optimal $k$ is 2,000 miles (last-year prior) or 10,000 (portfolio prior). The difference is informative: the Gini surface is flat in $k$, so the grid value is driven by premium volatility rather than by rank accuracy. The larger grid value is therefore a stability choice, not an MSE-optimal credibility parameter, which is why Section~3.4 treats $k$ as a policy parameter and Section~4.3 reports volatility alongside the Gini index.
+
+\input{../results/tables/manuscript/tabA10_credibility}
+
+\subsection*{A.11. Proofs of Propositions 1 and 2}
+\label{app:proofs}
+
+Write $\ell_i=\log\pi_i^{\mathrm{other}}$ and $N_i=\mathrm{NMI}_i$. From the tariff family,
+\[
+\pi_i(\theta,\phi)=\exp\{m_\pi+\phi(\ell_i+\theta N_i-m_\pi)\}.
+\]
+For group $g$ with $n_g$ policies, $P_g=n_g^{-1}\sum_{i\in g}\pi_i$. Differentiating,
+\[
+\frac{\partial P_g}{\partial\theta}
+=\frac{1}{n_g}\sum_{i\in g}\pi_i\,\phi N_i
+=\phi P_g\tilde N_g,
+\qquad
+\frac{\partial\log P_g}{\partial\theta}=\phi\tilde N_g,
+\]
+and
+\[
+\frac{\partial P_g}{\partial\phi}
+=\frac{1}{n_g}\sum_{i\in g}\pi_i(\ell_i+\theta N_i-m_\pi)
+=P_g\left(\tilde L_g+\theta\tilde N_g-m_\pi\right),
+\]
+so $\partial\log P_g/\partial\phi=\tilde L_g+\theta\tilde N_g-m_\pi$. Since premiums are rescaled to the baseline total, the portfolio premium $P$ is constant in $(\theta,\phi)$. With
+\[
+\mathrm{RLR}_g=\frac{C_g/P_g}{C/P},
+\]
+we obtain
+\[
+\frac{\partial\log\mathrm{RLR}_g}{\partial\theta}
+=-\frac{\partial\log P_g}{\partial\theta}=-\phi\tilde N_g,
+\qquad
+\frac{\partial\log\mathrm{RLR}_g}{\partial\phi}
+=-\left(\tilde L_g+\theta\tilde N_g-m_\pi\right).
+\]
+This proves the derivative identities in \eqref{eq:rlrderiv}.
+
+For Proposition~\ref{prop:sign}, note that
+\[
+\frac{\partial\mathrm{RLR}_g}{\partial\theta}
+=-\phi\tilde N_g\mathrm{RLR}_g.
+\]
+If $\tilde N_g>\bar N$ then $\partial\log\mathrm{RLR}_g/\partial\theta<0$, so $\mathrm{RLR}_g$ falls; if $\tilde N_g<\bar N$ it rises. The derivative of $|\mathrm{RLR}_g-1|$ is $\operatorname{sign}(\mathrm{RLR}_g-1)\,\partial\mathrm{RLR}_g/\partial\theta$. Under \eqref{eq:alignment}, this derivative is negative, so increasing $\theta$ locally reduces the gap. The weighted identity $\sum_g n_gP_g\tilde N_g=\sum_i\pi_iN_i=P\bar N$ shows that $\bar N$ is the premium-weighted portfolio mean.
+
+For Proposition~\ref{prop:local}, let $g^\ast$ be an active group at $\theta=\beta$. Under the strict alignment condition, $\partial|\mathrm{RLR}_{g^\ast}-1|/\partial\theta<0$ for every active group, so the envelope theorem applied to $M(\theta)=\max_g|\mathrm{RLR}_g(\theta)-1|$ gives $M'(\beta)<0$. A first-order Taylor expansion yields
+\[
+M(\beta+\Delta)=M(\beta)+M'(\beta)\Delta+O(\Delta^2)<M(\beta)
+\]
+for small $\Delta>0$. The Gini index satisfies
+\[
+G(\beta+\Delta)=G(\beta)+G'(\beta)\Delta+\tfrac{1}{2}G''(\xi)\Delta^2
+\]
+for some $\xi$ between $\beta$ and $\beta+\Delta$. If $G'(\beta)=0$, the first-order term vanishes and the accuracy cost is $O(\Delta^2)$. This proves Proposition~\ref{prop:local}. The result is local and holds for the fixed-model tariff; it does not assert that the gain survives re-estimation of the other coefficients.

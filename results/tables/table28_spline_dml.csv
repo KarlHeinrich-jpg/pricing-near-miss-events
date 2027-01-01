@@ -1,0 +1,2 @@
+Model,Average effect,CI low,CI high,p effect,Nonlinearity Wald,Nonlinearity p,Knots
+Piecewise-linear DML,0.011515323634025222,0.00943661732063943,0.013594029947411015,0.0,53.39534452504977,2.542965837903921e-12,"-0.641, 0.671"

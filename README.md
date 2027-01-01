@@ -10,7 +10,8 @@ The project builds an intensity-weighted **near-miss index (NMI)** from the publ
 2. **Interpretability** — SHAP and accumulated local effects (ALE) for a compact boosting model.
 3. **Dynamic pricing** — Monte Carlo scoring-window analysis and a mid-year behaviour-shock simulation.
 4. **Causal content and fairness** — double/debiased machine learning (DML), causal forests, placebo tests, E-values, proxy-predictability AUCs, group loss ratios, equalized odds, and an unawareness test.
-5. **Fairness-constrained pricing** — constrained reweighting of the near-miss weight and premium compression, tracing the accuracy–fairness frontier.
+5. **Fairness-constrained pricing** — constrained reweighting of the near-miss weight and premium compression, tracing the accuracy–fairness frontier, with propositions on the local structure of the frontier and a re-estimation check.
+6. **Credibility calibration** — Bühlmann–Straub derivation of the scoring-window parameter and comparison with the grid value.
 
 A small real French telematics portfolio (`fretelematic`, n = 1,177) provides a directional external validation.
 
@@ -62,6 +63,9 @@ Run the scripts from the project root in this order:
 | `code/09_tables.py` | Compact LaTeX tables | `results/tables/manuscript/*.tex` |
 | `code/10_robust.py` | Alternative NMI constructions and exposure offsets | `tableA5–A6` |
 | `code/11_fairness_pricing.py` | Fairness-constrained pricing grid and Pareto frontier | `table24–27`, `fig08` |
+| `code/12_spline_dml.py` | Piecewise-linear DML robustness check | `table28` |
+| `code/13_frontier_reestimate.py` | Re-estimation check for the frontier | `table29` |
+| `code/14_credibility.py` | Bühlmann–Straub calibration of k | `table30` |
 
 Example:
 
@@ -80,18 +84,22 @@ python code/08_figures.py
 python code/09_tables.py
 python code/10_robust.py
 python code/11_fairness_pricing.py
+python code/12_spline_dml.py
+python code/13_frontier_reestimate.py
+python code/14_credibility.py
 ```
 
 The random seed is `20240613`. Monte Carlo simulations use 150–200 replications; the DML placebo uses 12 permutations. Runtime is roughly 20–40 minutes on a laptop, dominated by the boosting and DML steps.
 
 ## Key results
 
-- The NMI adds **0.028 Gini points** over traditional factors and driving context (0.537 → 0.565); the Poisson IRR is **1.83** per SD. Boosting reaches **0.75–0.77**; CANN reaches 0.61.
-- DML: harsh braking raises the annual claim rate by **0.011 claims per policy-year per SD (+22%)**; the composite index by **+43%**. Night driving is null; credit score and urban location are strong but non-manipulable proxies.
+- The NMI adds **0.028 Gini points** over traditional factors and driving context (0.537 → 0.565); the Poisson IRR is **1.83** per SD. Boosting reaches **0.75–0.77** after validation-sample recalibration (factors 1.29–1.46); CANN reaches 0.61.
+- DML: harsh braking is associated with **0.011 more claims per policy-year per SD (+22%)**; the composite index with **+43%**. Night driving is imprecisely estimated; credit score and urban location are strong but non-manipulable proxies. A piecewise-linear DML gives an average effect of 0.0115 and rejects linearity (p<0.001).
 - A quarterly-updated premium moves the treated group's loss ratio from **0.923 to 0.970** within about one quarter after a 30% braking improvement, at a cost of **2.1% premium volatility**.
 - Telematics predicts region (**AUC 0.80**), age ≤ 25 (**0.82**), and commercial vehicle use (**0.86**). Removing protected attributes does not close group loss-ratio gaps; the rural gap widens from 0.923 to 0.881.
 - The French real-data check is directional: the overall driving score has OR **0.850** (0.759–0.951) per 10 points, but the telematics block does not improve cross-validated AUC in the small sample.
-- A fairness-constrained tariff that raises the near-miss weight from 0.605 to 0.975 reduces the maximum protected-group loss-ratio gap from **0.357 to 0.197** at a Gini cost of **0.004**; a tolerance of 0.30 costs essentially no Gini.
+- A fixed-model reweighting that raises the near-miss weight from 0.605 to 0.975 reduces the maximum protected-group loss-ratio gap from **0.357 to 0.197** at a Gini cost of **0.004**; a tolerance of 0.30 costs essentially no Gini. Re-estimating the remaining coefficients with the higher weight returns the gap to **0.360** and lowers the Gini to **0.627**, so fairness is not a one-dimensional reweighting.
+- The Bühlmann–Straub calibration gives $k\approx68$ miles for the composite NMI, far below the grid value (2,000–10,000 miles); the Gini surface is flat in $k$, so the grid value is a volatility/stability choice.
 
 ## Scope and limitations
 

@@ -13,13 +13,13 @@ Exposure is measured in policy-years, $E_i = \text{Duration}_i/365.25$, and ente
 
 \subsection{Real-Data Validation Portfolio}
 
-The external validation data are the \texttt{fretelematic} dataset in the same package. It contains 1,177 French motor third-party liability policies observed in 2013 \citep{so2021synthetic}. Each policy has a binary claim indicator, total distance, total driving time, night driving time, an overall driving score, and component scores for acceleration, braking, and cornering. The claim rate is 13.4\%. The dataset is small and the scores are aggregated, so it cannot support the full near-miss construction; we use it as a directional check on the behaviour--claim association in real data.
+The external validation data are the \texttt{fretelematic} dataset (1,177 French motor third-party liability policies observed in 2013), with a binary claim indicator and aggregate driving scores \citep{so2021synthetic}. Because the dataset is small and the scores are aggregated, it cannot support the full near-miss construction; Appendix~A.8 uses it only as a directional check on the sign of the overall driving-score association.
 
 \subsection{Descriptive Statistics}
 
 Table~\ref{tab:descriptives} reports descriptive statistics. The portfolio is 53.9\% male, 69.9\% married, and 78.1\% urban; 49.8\% of policies are for commuting, 46.1\% for private use, 2.6\% for commercial use, and 1.4\% for farm use. The average policy is observed for 0.86 policy-years and drives 4,834 miles. The median is 3,468 miles, so the mileage distribution is right-skewed. The average near-miss index is zero by construction; its standard deviation is 0.80 and its 99th percentile is 1.64.
 
-Table~\ref{tab:claim_dist} reports the claim-count distribution. 95.73\% of policies have no claim, 4.06\% have one, 0.20\% have two, and 0.011\% have three. The mean is 0.0449 claims per policy-year. The sparsity is typical of motor insurance and rules out accuracy as a useful metric; we evaluate models with Poisson deviance, the Gini index, lift, and calibration.
+Table~\ref{tab:claim_dist} reports the claim-count distribution. 95.73\% of policies have no claim, 4.06\% have one, 0.20\% have two, and 0.011\% have three. The mean is 0.0449 claims per policy; because the average exposure is 0.860 policy-years, the mean annual claim rate is 0.0494 claims per policy-year (4.94\%). The sparsity is typical of motor insurance and rules out accuracy as a useful metric; we evaluate models with Poisson deviance, the Gini index, lift, and calibration.
 
 \input{../results/tables/manuscript/tab01_descriptives}
 \input{../results/tables/manuscript/tab02_claims}

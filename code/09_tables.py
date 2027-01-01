@@ -40,7 +40,7 @@ def main():
     write(c, "tab02_claims",
           "Distribution of claim counts in the portfolio.",
           "tab:claim_dist",
-          notes="Shares are percentages of policies.",
+          notes="Shares are percentages of policies. Mean claims per policy = 0.0449; mean annual claim rate = 0.0494 per policy-year (average exposure 0.860 policy-years).",
           col_spec="rrr")
 
     # Table 3: model comparison (nested Poisson + boosting)
@@ -142,12 +142,13 @@ def main():
     cate = pd.read_csv(TABLES / "table14_cate_groups.csv")
     cate["CATE (95\\% CI)"] = cate.apply(
         lambda r: f"{r.cate_mean:.4f} ({r.cate_lo:.4f}, {r.cate_hi:.4f})", axis=1)
+    cate["n"] = cate["n"].map(lambda v: f"{int(v):,}")
     cate = cate[["group", "n", "CATE (95\\% CI)"]]
     cate.columns = ["Group", "N", "CATE (95\\% CI)"]
     write(cate, "tab08_cate",
-          "Heterogeneous effects of harsh braking by driver and vehicle-use group.",
+          "Heterogeneous conditional associations of harsh braking by driver and vehicle-use group.",
           "tab:cate",
-          notes="Causal-forest estimates. Confidence intervals are forest-based and are wide in small groups.",
+          notes="Forest estimates of conditional associations. Confidence intervals are forest-based and are wide in small groups.",
           col_spec="lrl")
 
     # Table 9: proxy AUC
@@ -177,6 +178,7 @@ def main():
     keep["Relative"] = keep["rel_loss_ratio"].map(lambda v: f"{v:.3f}")
     keep["DIR"] = keep["dir"].map(lambda v: f"{v:.3f}")
     keep["Premium"] = keep["premium_per_policy"].map(lambda v: f"{v:,.0f}")
+    keep["n"] = keep["n"].map(lambda v: f"{int(v):,}")
     keep = keep[["Attribute", "group", "n", "Loss ratio", "Relative", "DIR", "Premium"]]
     keep.columns = ["Attribute", "Group", "N", "Loss ratio", "Relative LR", "DIR", "Premium per policy"]
     write(keep, "tab10_groups",
@@ -323,6 +325,67 @@ def main():
           "tab:fairness_groups_appendix",
           notes="Relative loss ratio is the group loss ratio divided by the portfolio loss ratio. The constrained tariff corresponds to tolerance 0.20 in Table 12.",
           col_spec="llrr")
+
+
+    # Table 13: fixed-model frontier vs re-estimated frequency
+    sm = pd.read_csv(TABLES / "table26_fairness_selected.csv")
+    base = sm[sm.label == "Baseline"].iloc[0]
+    con = sm[sm.label == "delta=0.200"].iloc[0]
+    re = pd.read_csv(TABLES / "table29_frontier_reestimate.csv")
+    re = re[re.theta.round(3) == 0.975].iloc[0]
+    rows = [
+        ("Fixed-model baseline", base.theta, base.gini_amt, base.max_gap_prot,
+         base.gap_car_use, base.gap_age_group, base.gap_credit_quartile),
+        ("Fixed-model, $\\theta=0.975$", con.theta, con.gini_amt,
+         con.max_gap_prot, con.gap_car_use, con.gap_age_group,
+         con.gap_credit_quartile),
+        ("Re-estimated, $\\theta=0.975$", re.theta, re.Gini,
+         re["Max protected gap"], re.gap_car_use, re.gap_age_group,
+         re.gap_credit_quartile),
+    ]
+    out = pd.DataFrame([{
+        "Scenario": r[0],
+        "$\\theta$": f"{r[1]:.3f}",
+        "Gini": f"{r[2]:.4f}",
+        "Max gap": f"{r[3]:.3f}",
+        "Car use": f"{r[4]:.3f}",
+        "Age": f"{r[5]:.3f}",
+        "Credit": f"{r[6]:.3f}",
+    } for r in rows])
+    write(out, "tab13_reestimate",
+          "Fixed-model frontier versus re-estimated frequency model.",
+          "tab:fairness_reestimate",
+          notes="The first two rows hold the non-NMI coefficients fixed at the baseline estimates; the third row fixes $\\theta=0.975$ and re-estimates the remaining frequency coefficients by Poisson maximum likelihood (severity and positive-payment components are held at their baseline estimates). Gini is against claim amounts; gaps are maximum absolute deviations of relative group loss ratios from one. Sex and region gaps are below 0.10 in all three rows.",
+          col_spec="lrrrrrr")
+
+    sp = pd.read_csv(TABLES / "table28_spline_dml.csv")
+    sp_out = pd.DataFrame([{
+        "Model": sp.Model.iloc[0],
+        "Average effect": f"{sp['Average effect'].iloc[0]:.4f}",
+        "95\\% CI": f"({sp['CI low'].iloc[0]:.4f}, {sp['CI high'].iloc[0]:.4f})",
+        "Nonlinearity p": "$<$0.001" if sp['Nonlinearity p'].iloc[0] < 0.001 else f"{sp['Nonlinearity p'].iloc[0]:.3f}",
+        "Knots": sp.Knots.iloc[0],
+    }])
+    write(sp_out, "tabA9_spline",
+          "Piecewise-linear double/debiased machine-learning estimate for harsh braking.",
+          "tab:spline_dml",
+          notes="Five-fold cross-fitting with gradient-boosted nuisance functions; heteroskedasticity-robust standard errors. The linear DML estimate in Table 8 is 0.0107 (95\\% CI 0.0087--0.0126).",
+          col_spec="lrrrl")
+
+    cr = pd.read_csv(TABLES / "table30_credibility.csv")
+    cr_out = pd.DataFrame({
+        "Index": cr["Index"],
+        "Mean": cr["Mean rate"].map(lambda v: "" if pd.isna(v) else f"{v:,.1f}"),
+        "Var.": cr["Between variance"].map(lambda v: "" if pd.isna(v) else f"{v:,.0f}"),
+        "$k_{\\mathrm{BS}}$": cr["k_BS (miles)"].map(lambda v: f"{v:,.1f}"),
+        "Grid (LY)": cr["k_grid (last-year)"].map(lambda v: "" if pd.isna(v) else f"{v:,.0f}"),
+        "Grid (PF)": cr["k_grid (portfolio)"].map(lambda v: "" if pd.isna(v) else f"{v:,.0f}"),
+    })
+    write(cr_out, "tabA10_credibility",
+          "B{\\\"u}hlmann--Straub credibility calibration of the scoring-window parameter.",
+          "tab:credibility",
+          notes="For event rates, $k=\\mu/\\tau^2$ in miles, where $\\mu$ is the mean event rate per 1,000 miles and $\\tau^2$ is the between-policy variance. For the composite NMI, $k$ is estimated by simulation from the 90-day window NMI variance. The grid $k$ minimizes the Gini in the scoring-window simulation; LY = last-year prior, PF = portfolio prior.",
+          col_spec="lrrrrr")
 
     print("Tables written to", OUT)
 

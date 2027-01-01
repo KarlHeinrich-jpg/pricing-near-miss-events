@@ -1,0 +1,13 @@
+\begin{table}[H]
+\centering
+\caption{Piecewise-linear double/debiased machine-learning estimate for harsh braking.}
+\label{tab:spline_dml}
+\begin{tabular}{lrrrl}
+\toprule
+Model & Average effect & 95\% CI & Nonlinearity p & Knots \\
+\midrule
+Piecewise-linear DML & 0.0115 & (0.0094, 0.0136) & $<$0.001 & -0.641, 0.671 \\
+\bottomrule
+\multicolumn{5}{p{\linewidth}}{\footnotesize Five-fold cross-fitting with gradient-boosted nuisance functions; heteroskedasticity-robust standard errors. The linear DML estimate in Table 8 is 0.0107 (95\% CI 0.0087--0.0126).} \\
+\end{tabular}
+\end{table}
